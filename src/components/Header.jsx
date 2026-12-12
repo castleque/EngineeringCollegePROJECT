@@ -13,6 +13,7 @@ function Header({ title }) {
       <nav className="menu">
         <NavLink to="/">Главная</NavLink>
         <NavLink to="/about">О направлении</NavLink>
+        <NavLink to="/plan">Учебный план</NavLink>
         <NavLink to="/teachers">Преподаватели</NavLink>
       </nav>
     </header>

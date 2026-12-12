@@ -4,6 +4,7 @@ import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Footer from './components/Footer.jsx'
+import Plan from './pages/Plan.jsx'
 import Teachers from './pages/Teachers.jsx'
 
 function App() {
@@ -14,8 +15,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="/plan" element={<Plan />} />
           <Route path="/teachers" element={<Teachers />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer text="Инженерный колледж, направление «Программная инженерия»" />
