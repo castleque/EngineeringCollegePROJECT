@@ -297,3 +297,61 @@ button:focus-visible {
 .bars li:nth-child(4) {
   width: 85%;
 }
+
+/* Технологии */
+.techs {
+  margin: 32px 0 0;
+  padding: 8px clamp(20px, 4vw, 40px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  list-style: none;
+}
+
+.tech {
+  display: grid;
+  grid-template-columns: 52px 130px 1fr auto;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 18px 0;
+}
+
+.tech + .tech {
+  border-top: 1px solid var(--blue-soft);
+}
+
+.tech-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.tech h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.tech p {
+  margin: 0;
+}
+
+.tech-semester {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* На телефоне текст встаёт под названием */
+@media (max-width: 700px) {
+  .tech {
+    grid-template-columns: 52px 1fr;
+    align-items: start;
+  }
+
+  .tech-icon {
+    grid-row: span 3;
+  }
+}
