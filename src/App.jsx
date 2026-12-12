@@ -9,7 +9,7 @@ import Teachers from './pages/Teachers.jsx'
 function App() {
   return (
     <>
-      <Header title="Программная инженерия" college="Инженерный колледж" />
+      <Header title="Engineering College" />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />

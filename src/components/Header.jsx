@@ -1,12 +1,15 @@
-import { NavLink } from 'react-router'
+import { Link, NavLink } from 'react-router'
+import Logo from './Logo.jsx'
 
-function Header({ title, college }) {
+function Header({ title }) {
   return (
     <header className="header">
-      <div className="brand">
+      <Link to="/" className="brand">
+        <span className="brand-icon">
+          <Logo className="brand-logo" />
+        </span>
         <strong>{title}</strong>
-        <span>{college}</span>
-      </div>
+      </Link>
       <nav className="menu">
         <NavLink to="/">Главная</NavLink>
         <NavLink to="/about">О направлении</NavLink>
