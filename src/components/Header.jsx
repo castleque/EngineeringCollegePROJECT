@@ -10,6 +10,7 @@ function Header({ title, college }) {
       <nav className="menu">
         <NavLink to="/">Главная</NavLink>
         <NavLink to="/about">О направлении</NavLink>
+        <NavLink to="/teachers">Преподаватели</NavLink>
       </nav>
     </header>
   )
