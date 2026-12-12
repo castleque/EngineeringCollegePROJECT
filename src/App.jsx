@@ -1,11 +1,19 @@
+import { Routes, Route } from 'react-router'
 import Header from './components/Header.jsx'
+import Home from './pages/Home.jsx'
+import About from './pages/About.jsx'
+import NotFound from './pages/NotFound.jsx'
 
 function App() {
   return (
     <>
       <Header title="Программная инженерия" college="Инженерный колледж" />
       <main>
-        <h1>Стань разработчиком в Инженерном колледже</h1>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
     </>
   )
