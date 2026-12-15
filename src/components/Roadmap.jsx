@@ -1,10 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { semesters } from '../data/semesters.js'
 
 const courses = [1, 2]
 
 function Roadmap() {
-  const [course, setCourse] = useState(1)
+  // Курс берём из localStorage, чтобы сайт запомнил выбор
+  const [course, setCourse] = useState(() => Number(localStorage.getItem('course')) || 1)
+
+  // При каждой смене курса сохраняем его
+  useEffect(() => {
+    localStorage.setItem('course', course)
+  }, [course])
+
   const visibleSemesters = semesters.filter((semester) => semester.course === course)
 
   return (
