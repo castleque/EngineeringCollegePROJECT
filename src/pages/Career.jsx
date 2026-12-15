@@ -1,5 +1,5 @@
 import Card from '../components/Card.jsx'
-import { careers, partners } from '../data/careers.js'
+import { careers, partners, internshipSteps } from '../data/careers.js'
 
 function Career() {
   return (
@@ -20,7 +20,10 @@ function Career() {
 
       <section className="section">
         <h2>Компании-партнёры</h2>
-        <p>У колледжа 62 компании-партнёра. Они дают реальные задачи и менторов.</p>
+        <p>
+          У колледжа 62 компании-партнёра. Они приносят реальные задачи, дают
+          менторов из индустрии, стажировки и первую работу сильным выпускникам.
+        </p>
         <ul className="partners">
           {partners.map((partner) => (
             <li key={partner.id}>{partner.name}</li>
@@ -31,9 +34,14 @@ function Career() {
       <section className="section">
         <h2>Стажировки</h2>
         <p>
-          В четвёртом семестре студенты проходят стажировку у компании-партнёра.
-          Лучших стажёров партнёры берут на работу.
+          Стажировки начинаются со второго курса: 1–3 месяца в офисе или гибридно
+          у компании-партнёра. В четвёртом семестре стажировка входит в учебный план.
         </p>
+        <div className="cards">
+          {internshipSteps.map((step) => (
+            <Card key={step.id} title={step.title} subtitle={step.text} />
+          ))}
+        </div>
       </section>
     </>
   )
