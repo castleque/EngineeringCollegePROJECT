@@ -1,16 +1,48 @@
-# React + Vite
+# Engineering College | Software Engineering
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Сайт направления «Программная инженерия» Инженерного колледжа (Бишкек).
+Финальный проект по курсу Web & Internet Technologies, тема 1.
 
-Currently, two official plugins are available:
+- **Сайт:** https://ec-final-software-engineering-pylts.vercel.app
+- **Репозиторий:** https://github.com/castleque/EngineeringCollegePROJECT
+- **Команда:** TODO: имя и фамилия (один участник)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Возможности
 
-## React Compiler
+- 9 страниц: Главная, О направлении, Учебный план, Технологии, Преподаватели, Карьера, Проекты, Новости, Контакты
+- Отдельная страница каждой новости `/news/:id` и страница 404
+- Интерактивная дорожная карта: выбираешь курс и видишь предметы по семестрам; выбор запоминается в `localStorage`
+- Фильтр проектов студентов по категориям
+- FAQ-аккордеон
+- Форма вопроса с проверкой: пустые поля, формат email и телефона, понятные сообщения
+- Адаптивная вёрстка (375, 768, 1280 px) и бургер-меню на телефоне
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Технологии
 
-## Expanding the Oxlint configuration
+React 19, Vite, React Router, CSS, иконки Lucide (`lucide-react`), деплой на Vercel.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Как запустить
+
+```bash
+npm install
+npm run dev
+```
+
+Откройте http://localhost:5173.
+
+## Скриншоты
+
+TODO: добавить скриншоты компьютера и телефона в папку `screenshots/`.
+
+## Данные
+
+Цифры, предметы, профессии, контакты и новость про ICPC взяты с сайта college.edu.kg.
+Названия компаний-партнёров, проекты студентов и две новости — заглушки,
+в коде они помечены `// TODO: заменить на реальные данные`.
+
+## Использование ИИ
+
+Проект сделан с помощью ИИ-ассистента Claude (Anthropic). Он объяснял React,
+предлагал и писал код страниц и компонентов, проверял сборку и вёрстку.
+Я разбирал каждый шаг, вносил правки, сам делал коммиты и могу объяснить
+каждую строку кода.
