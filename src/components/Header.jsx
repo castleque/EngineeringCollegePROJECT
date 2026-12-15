@@ -1,21 +1,38 @@
+import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
+import { Menu, X } from 'lucide-react'
 import Logo from './Logo.jsx'
+import { links } from '../data/links.js'
 
 function Header({ title }) {
+  // На телефоне меню открывается кнопкой-бургером
+  const [open, setOpen] = useState(false)
+
   return (
     <header className="header">
-      <Link to="/" className="brand">
+      <Link to="/" className="brand" onClick={() => setOpen(false)}>
         <span className="brand-icon">
           <Logo className="brand-logo" />
         </span>
         <strong>{title}</strong>
       </Link>
-      <nav className="menu">
-        <NavLink to="/">Главная</NavLink>
-        <NavLink to="/about">О направлении</NavLink>
-        <NavLink to="/plan">Учебный план</NavLink>
-        <NavLink to="/technologies">Технологии</NavLink>
-        <NavLink to="/teachers">Преподаватели</NavLink>
+
+      <button
+        type="button"
+        className="burger"
+        aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        {open ? <X size={26} /> : <Menu size={26} />}
+      </button>
+
+      <nav className={open ? 'menu open' : 'menu'}>
+        {links.map((link) => (
+          <NavLink key={link.to} to={link.to} onClick={() => setOpen(false)}>
+            {link.label}
+          </NavLink>
+        ))}
       </nav>
     </header>
   )
