@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import Logo from '../components/Logo.jsx'
 import Card from '../components/Card.jsx'
 import Terminal from '../components/Terminal.jsx'
-import { stats, reasons } from '../data/direction.js'
+import { stats, reasons, admissionSteps } from '../data/direction.js'
 
 function Home() {
   return (
@@ -35,6 +35,26 @@ function Home() {
         <Link to="/about" className="more">
           Подробнее о направлении →
         </Link>
+      </section>
+
+      <section className="section">
+        <h2>Четыре шага к поступлению</h2>
+        <div className="cards steps">
+          {admissionSteps.map((step) => (
+            <Card key={step.id} title={step.title} subtitle={step.text} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section quote">
+        <p>
+          «Знание без применения остаётся незавершённым. Миссия E|C — вести
+          студентов от понимания к реализации, от теории к производству и от
+          образования к осязаемым результатам».
+        </p>
+        <p className="quote-author">
+          Нурлан Шайдуллаев, генеральный директор Инженерного колледжа E|C
+        </p>
       </section>
 
       <section className="section try">

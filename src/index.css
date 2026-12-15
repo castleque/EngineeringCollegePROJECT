@@ -821,3 +821,28 @@ a.button-blue {
   border-color: var(--blue);
   background: var(--blue-soft);
 }
+
+/* Цитата руководителя */
+.quote {
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.quote p {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.4;
+}
+
+.quote .quote-author {
+  margin-top: 20px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.steps {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
