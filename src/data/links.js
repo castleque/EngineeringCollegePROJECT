@@ -8,5 +8,6 @@ export const links = [
   { to: '/career', label: 'Карьера' },
   { to: '/projects', label: 'Проекты' },
   { to: '/news', label: 'Новости' },
+  { to: '/quiz', label: 'Тест' },
   { to: '/contacts', label: 'Контакты' },
 ]
