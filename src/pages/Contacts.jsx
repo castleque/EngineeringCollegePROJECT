@@ -11,9 +11,17 @@ function Contacts() {
         <section className="card">
           {/* Источник: college.edu.kg */}
           <h2>Как нас найти</h2>
-          <p>г. Бишкек, ул. Сухэ-Батора, 23</p>
+          <p>г. Бишкек, ул. Сухэ-Батора, 23 и ул. Саякбая Каралаева, 7а/1</p>
+          <p>Пн–Пт: 9:00–17:00, сб–вс: выходной</p>
           <p>
             Телефон и WhatsApp: <a href="tel:+996226142222">+996 226 14 22 22</a>
+          </p>
+          <p>
+            Приёмная комиссия: <a href="tel:+996501990550">0501 990 550</a>,{' '}
+            <a href="tel:+996755990550">0755 990 550</a>
+          </p>
+          <p>
+            Email: <a href="mailto:info@college.edu.kg">info@college.edu.kg</a>
           </p>
           <p>
             Instagram:{' '}
