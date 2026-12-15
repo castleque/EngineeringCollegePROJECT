@@ -14,7 +14,10 @@ function Projects() {
   return (
     <>
       <h1>Проекты студентов</h1>
-      <p className="lead">Что студенты делают на занятиях и в командах.</p>
+      <p className="lead">
+        Каждый семестр — командный проект с задачей от компании-партнёра. К
+        выпуску у студента 4 проекта в портфолио.
+      </p>
 
       <CategoryFilter
         categories={projectCategories}
