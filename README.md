@@ -4,7 +4,7 @@
 Финальный проект по курсу Web & Internet Technologies, тема 1.
 
 - **Сайт:** https://ec-final-software-engineering-pylts.vercel.app
-- **Репозиторий:** https://github.com/castleque/EngineeringCollegePROJECT
+- **Репозиторий:** https://github.com/castleque/ec-final-software-engineering-pyltsyn
 - **Команда:** TODO: имя и фамилия (один участник)
 
 ## Возможности
