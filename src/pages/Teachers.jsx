@@ -1,16 +1,19 @@
-import Card from '../components/Card.jsx'
+import TeacherCard from '../components/TeacherCard.jsx'
 import { teachers } from '../data/teachers.js'
 
 function Teachers() {
   return (
     <>
       <h1>Преподаватели</h1>
+      <p className="lead">Кто ведёт занятия у первого курса программной инженерии.</p>
       <div className="cards">
         {teachers.map((teacher) => (
-          <Card
+          <TeacherCard
             key={teacher.id}
-            title={teacher.name}
-            subtitle={teacher.subject}
+            name={teacher.name}
+            initials={teacher.initials}
+            subjects={teacher.subjects}
+            about={teacher.about}
           />
         ))}
       </div>
