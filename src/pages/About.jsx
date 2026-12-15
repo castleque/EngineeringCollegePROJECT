@@ -1,8 +1,42 @@
+import { Link } from 'react-router'
+import Card from '../components/Card.jsx'
+import { facts, skills } from '../data/direction.js'
+
 function About() {
   return (
     <>
       <h1>О направлении</h1>
-      <p>Здесь учат создавать сайты, приложения и программы.</p>
+      <p className="lead">
+        Программная инженерия учит создавать сайты, приложения и сервисы: от
+        алгоритмов и первого кода до командной работы над реальным продуктом.
+      </p>
+
+      <section className="section">
+        <h2>Срок и формат</h2>
+        <div className="cards">
+          {facts.map((fact) => (
+            <Card key={fact.id} title={fact.title} subtitle={fact.text} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>Что изучают</h2>
+        <p>
+          Python и алгоритмы, веб-разработку, базы данных, тестирование и DevOps.
+          Все предметы по семестрам — в <Link to="/plan">учебном плане</Link>, а
+          языки и инструменты — на странице <Link to="/technologies">«Технологии»</Link>.
+        </p>
+      </section>
+
+      <section className="section">
+        <h2>Навыки выпускника</h2>
+        <div className="cards">
+          {skills.map((skill) => (
+            <Card key={skill.id} title={skill.title} subtitle={skill.text} />
+          ))}
+        </div>
+      </section>
     </>
   )
 }
