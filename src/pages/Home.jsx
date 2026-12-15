@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import Logo from '../components/Logo.jsx'
 import Card from '../components/Card.jsx'
+import Terminal from '../components/Terminal.jsx'
 import { stats, reasons } from '../data/direction.js'
 
 function Home() {
@@ -34,6 +35,20 @@ function Home() {
         <Link to="/about" className="more">
           Подробнее о направлении →
         </Link>
+      </section>
+
+      <section className="section try">
+        <div>
+          <h2>Так выглядит первая программа</h2>
+          <p>
+            На первом семестре студенты пишут такие программы на Python. Не
+            уверен, что тебе это подойдёт? Пройди короткий тест.
+          </p>
+          <Link to="/quiz" className="button-blue">
+            Пройти тест
+          </Link>
+        </div>
+        <Terminal />
       </section>
     </>
   )
