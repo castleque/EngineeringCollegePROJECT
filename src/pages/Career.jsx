@@ -23,7 +23,9 @@ function Career() {
         <p>У колледжа 62 компании-партнёра. Вот некоторые из них.</p>
         <ul className="partners">
           {partners.map((partner) => (
-            <li key={partner.id}>{partner.name}</li>
+            <li key={partner.id}>
+              <img src={partner.logo} alt={partner.name} />
+            </li>
           ))}
         </ul>
       </section>

@@ -446,11 +446,16 @@ a {
 }
 
 .partners li {
-  padding: 28px 20px;
-  border: 2px dashed #c6d5e6;
+  overflow: hidden;
+  border: 1px solid #dfe7f1;
   border-radius: 16px;
-  text-align: center;
-  font-weight: 500;
+  background: #fff;
+}
+
+.partners img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Фильтр по категориям */

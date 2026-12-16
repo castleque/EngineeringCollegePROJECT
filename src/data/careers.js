@@ -7,17 +7,17 @@ export const benefits = [
 
 // Источник: college.edu.kg/affiliations
 export const partners = [
-  { id: 1, name: 'EPAM' },
-  { id: 2, name: 'KRJC' },
-  { id: 3, name: 'Парк высоких технологий' },
-  { id: 4, name: 'Beeline' },
-  { id: 5, name: 'Bakai Bank' },
-  { id: 6, name: 'Demir Bank' },
-  { id: 7, name: 'Кыргыз Шоколад' },
-  { id: 8, name: 'APRD' },
-  { id: 9, name: 'Strategeast' },
-  { id: 10, name: 'CAYU' },
-  { id: 11, name: 'УТРК' },
+  { id: 1, name: 'EPAM', logo: '/partners/epam.png' },
+  { id: 2, name: 'KRJC', logo: '/partners/krjc.png' },
+  { id: 3, name: 'Парк высоких технологий', logo: '/partners/hitech.png' },
+  { id: 4, name: 'Beeline', logo: '/partners/beeline.png' },
+  { id: 5, name: 'Bakai Bank', logo: '/partners/bakai.png' },
+  { id: 6, name: 'Demir Bank', logo: '/partners/demir.png' },
+  { id: 7, name: 'Кыргыз Шоколад', logo: '/partners/shokolad.png' },
+  { id: 8, name: 'APRD', logo: '/partners/aprd.png' },
+  { id: 9, name: 'Strategeast', logo: '/partners/strategeast.png' },
+  { id: 10, name: 'CAYU', logo: '/partners/cayu.png' },
+  { id: 11, name: 'УТРК', logo: '/partners/utrk.png' },
 ]
 
 // Источник: college.edu.kg/student-life/internships
