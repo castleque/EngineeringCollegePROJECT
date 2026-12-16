@@ -59,5 +59,5 @@ export const admissionSteps = [
 export const history = [
   { id: 1, title: '2018', text: 'Основана Light Academy — первая международная школа сети.' },
   { id: 2, title: '5 школ', text: 'Международные школы Light Academy в разных регионах Кыргызстана.' },
-  { id: 3, title: '2024', text: 'Открытие инженерного колледжа E|C в Бишкеке.' },
+  { id: 3, title: '2026', text: 'Открытие инженерного колледжа E|C в Бишкеке.' },
 ]
