@@ -1,10 +1,12 @@
 // Источник: расписание группы SE-1-25 на 2026–2027 учебный год (1 полугодие).
-// TODO: заменить на реальные данные — фото, рассказ «о себе» и проверить
+// Фото — с сайта college.edu.kg, есть не у всех.
+// TODO: заменить на реальные данные — фото остальных, рассказ «о себе» и проверить
 // написание имён на русском с учебной частью.
 export const teachers = [
   {
     id: 1,
     name: 'Эльдар Уланов',
+    photo: '/teachers/ulanov.jpg',
     initials: 'ЭУ',
     subjects: ['Web Programming 1'],
     about: 'Учит делать сайты: вёрстка, JavaScript и React.',
@@ -12,6 +14,7 @@ export const teachers = [
   {
     id: 2,
     name: 'Нурлан Шайдуллаев',
+    photo: '/teachers/shaidullaev.jpg',
     initials: 'НШ',
     subjects: ['Программирование (Java)'],
     about: 'Генеральный директор колледжа. Ведёт основы программирования на Java.',
@@ -26,6 +29,7 @@ export const teachers = [
   {
     id: 4,
     name: 'Д. Айбек уулу',
+    photo: '/teachers/aibek.jpg',
     initials: 'ДА',
     subjects: ['Компьютерные сети', 'Операционные системы'],
     about: 'Объясняет, как устроены сети и операционные системы.',
@@ -33,6 +37,7 @@ export const teachers = [
   {
     id: 5,
     name: 'З. Уйсал',
+    photo: '/teachers/uisal.jpg',
     initials: 'ЗУ',
     subjects: ['Английский язык'],
     about: 'Английский язык, в том числе для работы в IT.',
@@ -40,6 +45,7 @@ export const teachers = [
   {
     id: 6,
     name: 'Ж. Бийгельдиева',
+    photo: '/teachers/biigeldieva.jpg',
     initials: 'ЖБ',
     subjects: ['Английский язык', 'Кураторский час'],
     about: 'Ведёт английский язык и кураторский час группы.',

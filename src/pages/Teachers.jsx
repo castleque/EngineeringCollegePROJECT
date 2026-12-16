@@ -12,6 +12,7 @@ function Teachers() {
             key={teacher.id}
             name={teacher.name}
             initials={teacher.initials}
+            photo={teacher.photo}
             subjects={teacher.subjects}
             about={teacher.about}
           />

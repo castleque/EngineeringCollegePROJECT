@@ -680,10 +680,11 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
   margin-bottom: 16px;
   border-radius: 50%;
+  object-fit: cover;
   background: var(--dark);
   color: #8fb8e0;
   font-size: 24px;

@@ -1,10 +1,14 @@
-function TeacherCard({ name, initials, subjects, about }) {
+function TeacherCard({ name, initials, photo, subjects, about }) {
   return (
     <article className="card teacher">
-      {/* TODO: заменить на реальные данные — фото преподавателя */}
-      <div className="avatar" aria-hidden="true">
-        {initials}
-      </div>
+      {/* Если фото нет, показываем инициалы */}
+      {photo ? (
+        <img className="avatar" src={photo} alt={name} />
+      ) : (
+        <div className="avatar" aria-hidden="true">
+          {initials}
+        </div>
+      )}
       <h2>{name}</h2>
       <ul className="teacher-subjects">
         {subjects.map((subject) => (
