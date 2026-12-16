@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import Card from '../components/Card.jsx'
-import { facts, skills, history } from '../data/direction.js'
+import { facts, mission, history } from '../data/direction.js'
 
 function About() {
   return (
@@ -45,10 +45,14 @@ function About() {
       </section>
 
       <section className="section">
-        <h2>Навыки выпускника</h2>
+        <h2>Миссия и видение</h2>
         <div className="cards">
-          {skills.map((skill) => (
-            <Card key={skill.id} title={skill.title} subtitle={skill.text} />
+          {mission.map((item) => (
+            <article key={item.id} className="card">
+              <span className="tag">{item.label}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
           ))}
         </div>
       </section>
