@@ -32,7 +32,7 @@ function Home() {
             <Card key={reason.id} title={reason.title} subtitle={reason.text} />
           ))}
         </div>
-        <Link to="/about" className="more">
+        <Link to="/about" className="more button-blue">
           Подробнее о направлении →
         </Link>
       </section>
