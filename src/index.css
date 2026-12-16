@@ -220,6 +220,16 @@ main {
   margin-top: 32px;
 }
 
+/* Миссия и видение: две широкие карточки, на телефоне — одна под другой */
+.cards.mission {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.mission .tag {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
 .card {
   padding: 24px;
   border-radius: var(--radius);

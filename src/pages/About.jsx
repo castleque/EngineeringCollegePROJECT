@@ -46,7 +46,7 @@ function About() {
 
       <section className="section">
         <h2>Миссия и видение</h2>
-        <div className="cards">
+        <div className="cards mission">
           {mission.map((item) => (
             <article key={item.id} className="card">
               <span className="tag">{item.label}</span>
