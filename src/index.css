@@ -747,6 +747,13 @@ a.button-blue {
   white-space: pre-wrap;
 }
 
+@media (max-width: 600px) {
+  .terminal pre {
+    padding: 16px;
+    font-size: 13px;
+  }
+}
+
 .cursor {
   display: inline-block;
   width: 9px;

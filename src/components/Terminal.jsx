@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 
 // Текст, который «печатается» в терминале
-const code = `$ python hello.py
-name = "абитуриент"
-print("Привет, " + name + "!")
-
-Привет, абитуриент!
+const code = `$ cat Hello.java
+class Hello {
+  public static void main(String[] args) {
+    System.out.println("Привет!");
+  }
+}
+$ java Hello.java
+Привет!
 $ `
 
 function Terminal() {
@@ -36,7 +39,7 @@ function Terminal() {
   }, [reduceMotion])
 
   return (
-    <div className="terminal" aria-label="Пример кода на Python">
+    <div className="terminal" aria-label="Пример кода на Java">
       <div className="terminal-top">
         <span></span>
         <span></span>

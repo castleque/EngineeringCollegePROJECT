@@ -2,19 +2,19 @@ import {
   Atom,
   Braces,
   CodeXml,
+  Coffee,
   Container,
   Database,
   GitBranch,
   Palette,
-  Terminal,
 } from 'lucide-react'
 
 // Технологии взяты из учебного плана: src/data/semesters.js
 export const technologies = [
   {
-    id: 'python',
-    name: 'Python',
-    icon: Terminal,
+    id: 'java',
+    name: 'Java',
+    icon: Coffee,
     purpose: 'Первый язык: на нём учатся писать алгоритмы и решать задачи.',
     semester: 1,
   },

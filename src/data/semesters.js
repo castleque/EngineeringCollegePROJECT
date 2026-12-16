@@ -1,14 +1,18 @@
-// Источник: college.edu.kg/academics/software-engineering
+// 1 семестр — из расписания группы SE-1-25 на 2026–2027 год,
+// остальные — по college.edu.kg/academics/software-engineering
 export const semesters = [
   {
     id: 1,
     course: 1,
     title: 'Основы',
     subjects: [
-      'Алгоритмы и Python',
-      'Git и командная работа',
-      'HTML, CSS, JavaScript',
-      'Английский для IT',
+      'Программирование на Java',
+      'Веб-программирование 1',
+      'Компьютерные сети',
+      'Операционные системы',
+      'Профессиональная математика',
+      'Инструменты ИИ',
+      'Английский, русский и кыргызский языки',
     ],
   },
   {
@@ -16,7 +20,7 @@ export const semesters = [
     course: 1,
     title: 'Веб и данные',
     subjects: [
-      'React и фронтенд',
+      'Веб-программирование 2: React',
       'Базы данных и SQL',
       'ООП и паттерны',
       'Проект: LMS для школы',
