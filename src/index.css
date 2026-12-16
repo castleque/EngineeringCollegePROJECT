@@ -859,3 +859,12 @@ a.button-blue {
 .steps {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
+
+/* Кнопка «Поступить» плавно прокручивает к шагам поступления */
+html {
+  scroll-behavior: smooth;
+}
+
+#admission {
+  scroll-margin-top: 24px;
+}

@@ -13,7 +13,7 @@ function Home() {
           <p className="hero-label">Программная инженерия</p>
           <h1>От первой строки кода до первой работы</h1>
           <p>Три года, шесть семестров, 70% практики в Инженерном колледже.</p>
-          <a className="button" href="https://college.edu.kg/admissions">
+          <a className="button" href="#admission">
             Поступить
           </a>
         </div>
@@ -37,7 +37,7 @@ function Home() {
         </Link>
       </section>
 
-      <section className="section">
+      <section className="section" id="admission">
         <h2>Четыре шага к поступлению</h2>
         <div className="cards steps">
           {admissionSteps.map((step) => (
