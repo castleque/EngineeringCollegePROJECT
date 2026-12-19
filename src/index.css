@@ -926,477 +926,81 @@ a.button-blue {
   font-size: 16px;
 }
 
-/* «Четыре шага к поступлению»: слева анимированный туториал, справа шаги */
-.tour {
+/* «Четыре шага к поступлению»: четыре крупных блока по порядку */
+.admission-steps {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  overflow: hidden;
-  margin-top: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.admission-step {
+  padding: 28px 24px;
   border-radius: var(--radius);
   background: var(--surface);
 }
 
-.tour-screen {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 560px;
-  padding: 32px;
-  background: var(--dark);
-}
-
-.tour-scene {
-  width: 100%;
-  max-width: 360px;
-  animation: tour-in 0.5s ease both;
-}
-
-.tour-dots {
-  position: absolute;
-  bottom: 16px;
+.admission-step-top {
   display: flex;
-  gap: 8px;
-}
-
-.tour-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--dark-soft);
-  transition: background 0.3s;
-}
-
-.tour-dots .is-on {
-  background: #5b9ee0;
-}
-
-/* Окно браузера / приложения внутри туториала */
-.tour-window {
-  position: relative;
-  overflow: hidden;
-  padding: 0 20px 20px;
-  border-radius: 14px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 14px;
-}
-
-.tour-bar {
-  display: flex;
-  gap: 6px;
   align-items: center;
-  margin: 0 -20px 16px;
-  padding: 10px 14px;
-  background: #eef2f7;
-}
-
-.tour-bar span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #c9d3e0;
-}
-
-.tour-bar em {
-  margin-left: 8px;
-  color: var(--text);
-  font-size: 12px;
-  font-style: normal;
-}
-
-.tour-landing {
-  position: absolute;
-  inset: 40px 0 0;
-  z-index: 1;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 8px;
-  background: #fff;
-  text-align: center;
-  animation: tour-hide 0.3s ease 1.6s forwards;
-}
-
-.tour-landing strong {
-  font-size: 22px;
-}
-
-.tour-landing span {
-  color: var(--text);
-}
-
-.tour-wrap {
-  position: relative;
-}
-
-.tour-landing .tour-apply {
-  margin-top: 12px;
-  padding: 10px 22px;
-  border-radius: 10px;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 700;
-  animation: tour-press 0.3s ease 1.2s;
-}
-
-.tour-cursor {
-  z-index: 2;
-}
-
-.tour-form p {
-  margin: 0;
-}
-
-.tour-field-label {
-  margin-bottom: 4px !important;
-  color: var(--text);
-  font-size: 12px;
-}
-
-.tour-field {
-  height: 34px;
-  margin-bottom: 10px !important;
-  padding: 7px 10px;
-  border: 1px solid #d0d9e5;
-  border-radius: 8px;
-}
-
-/* Эффект печати: текст открывается слева направо */
-.tour-type {
-  display: inline-block;
-  overflow: hidden;
-  max-width: 0;
-  white-space: nowrap;
-  vertical-align: top;
-  animation: tour-type 1s steps(18, end) forwards;
-}
-
-.tour-type-1 {
-  animation-delay: 2.4s;
-}
-
-.tour-type-2 {
-  animation-delay: 3.6s;
-}
-
-.tour-type-3 {
-  animation-delay: 4.8s;
-}
-
-.tour-send {
-  margin-top: 6px !important;
-  padding: 9px;
-  border-radius: 8px;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 700;
-  text-align: center;
-  animation: tour-press 0.3s ease 6.2s;
-}
-
-.tour-toast {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-  margin-top: 10px !important;
-  color: #16794a;
-  font-weight: 700;
-  opacity: 0;
-  animation: tour-show 0.4s ease 6.5s forwards;
-}
-
-.tour-cursor {
-  position: absolute;
-  top: 40%;
-  left: 85%;
-  color: var(--ink);
-  fill: #fff;
-  animation: tour-cursor 6s ease-in-out 0.2s both;
-}
-
-/* Телефон: звонок и сообщение с приглашением на экзамены */
-.tour-phone {
-  position: relative;
-  width: 280px;
-  height: 500px;
-  margin: 0 auto;
-  overflow: hidden;
-  padding: 34px 16px 16px;
-  border: 8px solid #1d2a3f;
-  border-radius: 36px;
-  background: #fff;
-  color: var(--ink);
-}
-
-.tour-notch {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  width: 70px;
-  height: 18px;
-  border-radius: 10px;
-  background: #1d2a3f;
-  transform: translateX(-50%);
-}
-
-.tour-status {
-  position: absolute;
-  top: 6px;
-  right: 16px;
-  left: 16px;
-  display: flex;
   justify-content: space-between;
-  margin: 0;
-  font-size: 11px;
-  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--blue);
 }
 
-.tour-incoming strong {
-  font-size: 20px;
-}
-
-.tour-incoming {
-  position: absolute;
-  inset: 34px 0 0;
-  z-index: 1;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 6px;
-  background: linear-gradient(#16263f, #0b1526);
-  color: #fff;
-  text-align: center;
-  animation: tour-hide 0.3s ease 2.4s forwards;
-}
-
-.tour-avatar {
+.admission-step-number {
   display: grid;
   place-items: center;
-  width: 80px;
-  height: 80px;
-  margin-bottom: 8px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: var(--blue);
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.tour-call-state {
-  color: var(--on-dark);
-  font-size: 13px;
-}
-
-.tour-call-buttons {
-  display: flex;
-  gap: 48px;
-  margin-top: 60px;
-}
-
-.tour-decline,
-.tour-ring {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
   color: #fff;
-}
-
-.tour-decline {
-  background: #dc2626;
-}
-
-.tour-ring {
-  background: #16a34a;
-  animation: tour-ring 0.7s ease-in-out 3;
-}
-
-.tour-chat {
-  display: grid;
-  gap: 14px;
-}
-
-.tour-chat .tour-checks li {
-  font-size: 15px;
-}
-
-.tour-chat-title {
-  margin: 0;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #e3e9f1;
-  font-size: 15px;
+  font-size: 24px;
   font-weight: 700;
 }
 
-.tour-bubble {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: 12px 12px 12px 4px;
-  background: var(--blue-soft);
-  font-size: 15px;
-  line-height: 1.4;
-  opacity: 0;
-  animation: tour-show 0.4s ease 2.8s forwards;
+.admission-step h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
 }
 
-.tour-checks {
-  display: grid;
-  gap: 8px;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-
-.tour-checks li {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-size: 13px;
-  opacity: 0.25;
-  animation: tour-check 0.3s ease forwards;
-}
-
-.tour-checks svg {
-  flex-shrink: 0;
-  padding: 2px;
-  border-radius: 50%;
-  background: #16a34a;
-  color: #fff;
-}
-
-.tour-chat .tour-checks li:nth-child(1) { animation-delay: 3.6s; }
-.tour-chat .tour-checks li:nth-child(2) { animation-delay: 4.2s; }
-.tour-chat .tour-checks li:nth-child(3) { animation-delay: 4.8s; }
-
-/* Документы */
-.tour-docs,
-.tour-enroll {
-  padding-top: 20px;
-}
-
-.tour-docs-title {
-  margin: 0 0 14px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.tour-docs .tour-checks li:nth-child(1) { animation-delay: 0.6s; }
-.tour-docs .tour-checks li:nth-child(2) { animation-delay: 1.4s; }
-.tour-docs .tour-checks li:nth-child(3) { animation-delay: 2.2s; }
-.tour-docs .tour-checks li:nth-child(4) { animation-delay: 3s; }
-.tour-docs .tour-checks li:nth-child(5) { animation-delay: 3.8s; }
-.tour-docs .tour-checks li:nth-child(6) { animation-delay: 4.6s; }
-
-/* Договор */
-.tour-line {
-  display: block;
-  height: 8px;
-  margin-bottom: 10px;
-  border-radius: 4px;
-  background: #e3e9f1;
-}
-
-.tour-line-short {
-  width: 60%;
-}
-
-.tour-sign {
-  display: block;
-  width: 70%;
-  margin: 18px 0 8px;
-}
-
-.tour-sign path {
-  fill: none;
-  stroke: var(--blue);
-  stroke-linecap: round;
-  stroke-width: 3;
-  stroke-dasharray: 400;
-  stroke-dashoffset: 400;
-  animation: tour-sign 1.6s ease 0.6s forwards;
-}
-
-.tour-badge {
-  margin: 12px 0 0;
-  padding: 12px;
-  border-radius: 10px;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 700;
-  text-align: center;
-  opacity: 0;
-  animation: tour-show 0.5s ease 2.6s forwards;
-}
-
-/* Шаги справа */
-.tour-steps {
-  display: grid;
-  gap: 8px;
-  align-content: center;
-  margin: 0;
-  padding: clamp(20px, 3vw, 32px);
-  list-style: none;
-}
-
-.tour-step {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  width: 100%;
-  padding: 16px;
-  border: 0;
-  border-radius: 16px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.tour-step:hover {
-  background: var(--bg);
-}
-
-.tour-step.is-on {
-  background: var(--blue-soft);
-}
-
-.tour-step strong {
-  display: block;
-  margin-bottom: 4px;
+.admission-step p {
+  margin: 0 0 16px;
   color: var(--ink);
-  font-size: 21px;
-}
-
-.tour-step-text {
-  display: block;
   font-size: 17px;
   line-height: 1.5;
 }
 
-.tour-step .step-number {
-  flex-shrink: 0;
-  background: #c3d3e6;
-  transition: background 0.3s;
-}
-
-.tour-step.is-on .step-number {
-  background: var(--blue);
-}
-
-.step-number {
+.admission-step ul {
   display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid #e3e9f1;
+  list-style: none;
+}
+
+.admission-step ul li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.admission-step ul li::before {
+  position: absolute;
+  top: 0.5em;
+  left: 4px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--blue);
-  color: #fff;
-  font-weight: 700;
+  content: '';
 }
 
 .admission-actions {
@@ -1411,77 +1015,16 @@ a.button-blue {
   font-weight: 700;
 }
 
-@keyframes tour-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes tour-type {
-  to { max-width: 100%; }
-}
-
-@keyframes tour-show {
-  to { opacity: 1; }
-}
-
-@keyframes tour-check {
-  to { opacity: 1; }
-}
-
-@keyframes tour-press {
-  50% { transform: scale(0.95); filter: brightness(1.2); }
-}
-
-/* Курсор: сначала к полям, потом к кнопке «Отправить» */
-@keyframes tour-cursor {
-  0% { top: 90%; left: 90%; opacity: 0; }
-  5% { opacity: 1; }
-  13%, 20% { top: 66%; left: 55%; }
-  35% { top: 28%; left: 60%; }
-  55% { top: 46%; left: 62%; }
-  75% { top: 64%; left: 64%; }
-  100% { top: 80%; left: 50%; opacity: 1; }
-}
-
-
-@keyframes tour-hide {
-  to { opacity: 0; visibility: hidden; }
-}
-
-@keyframes tour-ring {
-  0%, 100% { transform: rotate(0); }
-  20% { transform: rotate(-12deg); }
-  40% { transform: rotate(12deg); }
-  60% { transform: rotate(-8deg); }
-}
-
-@keyframes tour-sign {
-  to { stroke-dashoffset: 0; }
-}
-
-/* Без анимации в системе: сцена сразу в конечном виде */
-@media (prefers-reduced-motion: reduce) {
-  .tour *,
-  .tour-scene {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
+@media (max-width: 1000px) {
+  .admission-steps {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 800px) {
-  .tour {
+@media (max-width: 600px) {
+  .admission-steps {
     grid-template-columns: 1fr;
   }
-
-  .tour-screen {
-    min-height: 400px;
-    padding: 24px 16px 40px;
-  }
-
-  .tour-steps {
-    padding: 12px;
-  }
-
 }
 
 /* Кнопка «Поступить» плавно прокручивает к шагам поступления */

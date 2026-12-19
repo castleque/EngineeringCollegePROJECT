@@ -3,7 +3,7 @@ import Logo from '../components/Logo.jsx'
 import Card from '../components/Card.jsx'
 import Terminal from '../components/Terminal.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
-import AdmissionTour from '../components/AdmissionTour.jsx'
+import AdmissionSteps from '../components/AdmissionSteps.jsx'
 import { stats, admissionSteps } from '../data/direction.js'
 import { programs } from '../data/programs.js'
 
@@ -50,7 +50,7 @@ function Home() {
           Решение за 7 дней. Приём заявок до 15 июля, 120 мест в наборе 2026
           года, учёба начинается 1 сентября.
         </p>
-        <AdmissionTour steps={admissionSteps} />
+        <AdmissionSteps steps={admissionSteps} />
       </section>
 
       <section className="section quote">
