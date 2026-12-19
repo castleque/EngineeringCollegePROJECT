@@ -926,151 +926,384 @@ a.button-blue {
   font-size: 16px;
 }
 
-/* Большой блок «Четыре шага к поступлению» с анимированной схемой */
-.admission {
-  padding: clamp(28px, 5vw, 56px);
+/* «Четыре шага к поступлению»: слева анимированный туториал, справа шаги */
+.tour {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  margin-top: 24px;
   border-radius: var(--radius);
-  background: var(--dark);
-  color: var(--on-dark);
+  background: var(--surface);
 }
 
-.admission h2 {
-  margin: 0 0 12px;
-  color: #fff;
-  font-size: clamp(30px, 4.5vw, 44px);
-}
-
-.admission-lead {
-  max-width: 56ch;
-  margin: 0 0 40px;
-  font-size: 18px;
-}
-
-.flow {
-  position: relative;
-}
-
-/* Линия маршрута за кружками */
-.flow-track {
-  position: absolute;
-  top: 28px;
-  right: 10%;
-  left: 10%;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--dark-soft);
-}
-
-.flow-progress {
-  width: calc(var(--done) * 100%);
-  height: 100%;
-  border-radius: 4px;
-  background: #5b9ee0;
-  transition: width 0.9s ease;
-}
-
-.flow-steps {
+.tour-screen {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
+  place-items: center;
+  min-height: 440px;
+  padding: 32px;
+  background: var(--dark);
+}
+
+.tour-scene {
+  width: 100%;
+  max-width: 360px;
+  animation: tour-in 0.5s ease both;
+}
+
+.tour-dots {
+  position: absolute;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.tour-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dark-soft);
+  transition: background 0.3s;
+}
+
+.tour-dots .is-on {
+  background: #5b9ee0;
+}
+
+/* Окно браузера / приложения внутри туториала */
+.tour-window {
+  position: relative;
+  overflow: hidden;
+  padding: 0 20px 20px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.tour-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0 -20px 16px;
+  padding: 10px 14px;
+  background: #eef2f7;
+}
+
+.tour-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c9d3e0;
+}
+
+.tour-bar em {
+  margin-left: 8px;
+  color: var(--text);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.tour-landing {
+  position: absolute;
+  inset: 40px 0 0;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  background: #fff;
+  text-align: center;
+  animation: tour-hide 0.3s ease 1.4s forwards;
+}
+
+.tour-landing strong {
+  font-size: 22px;
+}
+
+.tour-landing span {
+  color: var(--text);
+}
+
+.tour-landing .tour-apply {
+  margin-top: 12px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  animation: tour-press 0.3s ease 1s;
+}
+
+.tour-cursor {
+  z-index: 2;
+}
+
+.tour-form p {
+  margin: 0;
+}
+
+.tour-field-label {
+  margin-bottom: 4px !important;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.tour-field {
+  height: 34px;
+  margin-bottom: 10px !important;
+  padding: 7px 10px;
+  border: 1px solid #d0d9e5;
+  border-radius: 8px;
+}
+
+/* Эффект печати: текст открывается слева направо */
+.tour-type {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 0;
+  white-space: nowrap;
+  vertical-align: top;
+  animation: tour-type 1s steps(18, end) forwards;
+}
+
+.tour-type-1 {
+  animation-delay: 2s;
+}
+
+.tour-type-2 {
+  animation-delay: 3.2s;
+}
+
+.tour-type-3 {
+  animation-delay: 4.4s;
+}
+
+.tour-send {
+  margin-top: 6px !important;
+  padding: 9px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  animation: tour-press 0.3s ease 6s;
+}
+
+.tour-toast {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px !important;
+  color: #16794a;
+  font-weight: 700;
+  opacity: 0;
+  animation: tour-show 0.4s ease 6.3s forwards;
+}
+
+.tour-cursor {
+  position: absolute;
+  top: 40%;
+  left: 85%;
+  color: var(--ink);
+  fill: #fff;
+  animation: tour-cursor 6.2s ease-in-out forwards;
+}
+
+/* Звонок */
+.tour-call {
+  display: grid;
+  place-items: center;
+}
+
+.tour-phone {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 260px;
+  padding: 28px 20px;
+  border: 2px solid var(--dark-soft);
+  border-radius: 32px;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+}
+
+.tour-ring {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #fff;
+  animation: tour-ring 0.9s ease-in-out 3;
+}
+
+.tour-call-state {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.tour-bubble {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0;
+  animation: tour-show 0.4s ease 2.4s forwards;
+}
+
+.tour-checks {
+  display: grid;
+  gap: 8px;
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
+  text-align: left;
 }
 
-.flow-step {
-  display: grid;
-  align-content: start;
-  justify-items: center;
-  gap: 8px;
-  text-align: center;
-  opacity: 0.45;
-  transition: opacity 0.4s ease;
-}
-
-.flow-step.is-on {
-  opacity: 1;
-}
-
-.flow-dot {
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  margin-bottom: 8px;
-  border: 2px solid #5b9ee0;
-  border-radius: 50%;
-  background: var(--dark);
-  color: #fff;
-  transition: background 0.4s ease, transform 0.4s ease;
-}
-
-.flow-step.is-on .flow-dot {
-  background: var(--blue);
-  transform: scale(1.08);
-}
-
-.flow-finish .flow-dot {
-  border-color: #fff;
-}
-
-.flow-finish.is-on .flow-dot {
-  background: #fff;
-  color: var(--dark);
-}
-
-.flow-step strong {
-  color: #fff;
-  font-size: 17px;
-}
-
-.flow-step span:last-child {
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.admission-actions {
+.tour-checks li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
+  gap: 8px;
   align-items: center;
-  margin-top: 44px;
+  font-size: 13px;
+  opacity: 0.25;
+  animation: tour-check 0.3s ease forwards;
 }
 
-.admission-link {
+.tour-checks svg {
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: 50%;
+  background: #16a34a;
   color: #fff;
+}
+
+.tour-call .tour-checks li:nth-child(1) { animation-delay: 3.4s; }
+.tour-call .tour-checks li:nth-child(2) { animation-delay: 4s; }
+.tour-call .tour-checks li:nth-child(3) { animation-delay: 4.6s; }
+
+/* Документы */
+.tour-docs,
+.tour-enroll {
+  padding-top: 20px;
+}
+
+.tour-docs-title {
+  margin: 0 0 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 
-.admission-link:focus-visible {
-  outline-color: #fff;
+.tour-docs .tour-checks li:nth-child(1) { animation-delay: 0.6s; }
+.tour-docs .tour-checks li:nth-child(2) { animation-delay: 1.4s; }
+.tour-docs .tour-checks li:nth-child(3) { animation-delay: 2.2s; }
+.tour-docs .tour-checks li:nth-child(4) { animation-delay: 3s; }
+.tour-docs .tour-checks li:nth-child(5) { animation-delay: 3.8s; }
+.tour-docs .tour-checks li:nth-child(6) { animation-delay: 4.6s; }
+
+/* Договор */
+.tour-line {
+  display: block;
+  height: 8px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background: #e3e9f1;
 }
 
-/* Шаги подробно */
-.step-details {
+.tour-line-short {
+  width: 60%;
+}
+
+.tour-sign {
+  display: block;
+  width: 70%;
+  margin: 18px 0 8px;
+}
+
+.tour-sign path {
+  fill: none;
+  stroke: var(--blue);
+  stroke-linecap: round;
+  stroke-width: 3;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: tour-sign 1.6s ease 0.6s forwards;
+}
+
+.tour-badge {
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  animation: tour-show 0.5s ease 2.6s forwards;
+}
+
+/* Шаги справа */
+.tour-steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin: 20px 0 0;
-  padding: 0;
+  gap: 8px;
+  align-content: center;
+  margin: 0;
+  padding: clamp(20px, 3vw, 32px);
   list-style: none;
 }
 
-.step-details h3 {
-  margin: 12px 0 8px;
-}
-
-.step-details p {
-  margin: 0 0 12px;
-}
-
-.step-details ul {
-  margin: 0;
-  padding-left: 18px;
+.tour-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
   color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.tour-step:hover {
+  background: var(--bg);
+}
+
+.tour-step.is-on {
+  background: var(--blue-soft);
+}
+
+.tour-step strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.tour-step-text {
+  display: block;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.5;
+}
+
+.tour-step .step-number {
+  flex-shrink: 0;
+  background: #c3d3e6;
+  transition: background 0.3s;
+}
+
+.tour-step.is-on .step-number {
+  background: var(--blue);
 }
 
 .step-number {
@@ -1084,38 +1317,85 @@ a.button-blue {
   font-weight: 700;
 }
 
+.admission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.admission-link {
+  font-weight: 700;
+}
+
+@keyframes tour-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes tour-type {
+  to { max-width: 100%; }
+}
+
+@keyframes tour-show {
+  to { opacity: 1; }
+}
+
+@keyframes tour-check {
+  to { opacity: 1; }
+}
+
+@keyframes tour-press {
+  50% { transform: scale(0.95); filter: brightness(1.2); }
+}
+
+/* Курсор: сначала к полям, потом к кнопке «Отправить» */
+@keyframes tour-cursor {
+  0% { top: 90%; left: 90%; }
+  12%, 20% { top: 62%; left: 55%; }
+  32% { top: 28%; left: 60%; }
+  52% { top: 46%; left: 62%; }
+  72% { top: 64%; left: 64%; }
+  92%, 100% { top: 80%; left: 50%; }
+}
+
+@keyframes tour-hide {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes tour-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+}
+
+@keyframes tour-sign {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Без анимации в системе: сцена сразу в конечном виде */
+@media (prefers-reduced-motion: reduce) {
+  .tour *,
+  .tour-scene {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 @media (max-width: 800px) {
-  /* На телефоне маршрут идёт сверху вниз */
-  .flow-track {
-    top: 28px;
-    bottom: 28px;
-    left: 28px;
-    width: 4px;
-    height: auto;
-  }
-
-  .flow-progress {
-    width: 100%;
-    height: calc(var(--done) * 100%);
-    transition: height 0.9s ease;
-  }
-
-  .flow-steps {
+  .tour {
     grid-template-columns: 1fr;
-    gap: 20px;
   }
 
-  .flow-step {
-    grid-template-columns: 60px 1fr;
-    justify-items: start;
-    column-gap: 16px;
-    row-gap: 2px;
-    text-align: left;
+  .tour-screen {
+    min-height: 400px;
+    padding: 24px 16px 40px;
   }
 
-  .flow-dot {
-    grid-row: span 2;
-    margin: 0;
+  .tour-steps {
+    padding: 12px;
   }
 }
 
