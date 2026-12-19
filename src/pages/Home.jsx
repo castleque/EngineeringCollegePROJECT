@@ -1,10 +1,10 @@
-import { Link } from 'react-router'
-import Logo from '../components/Logo.jsx'
-import Card from '../components/Card.jsx'
-import Terminal from '../components/Terminal.jsx'
-import ProgramCard from '../components/ProgramCard.jsx'
-import { stats, admissionSteps } from '../data/direction.js'
-import { programs } from '../data/programs.js'
+import { Link } from "react-router";
+import Logo from "../components/Logo.jsx";
+import Card from "../components/Card.jsx";
+import Terminal from "../components/Terminal.jsx";
+import ProgramCard from "../components/ProgramCard.jsx";
+import { stats, admissionSteps } from "../data/direction.js";
+import { programs } from "../data/programs.js";
 
 function Home() {
   return (
@@ -50,20 +50,32 @@ function Home() {
             <Card key={step.id} title={step.title} subtitle={step.text} />
           ))}
         </div>
-        <a className="more button-blue" href="https://college.edu.kg/admissions">
+        <a
+          className="more button-blue"
+          href="https://college.edu.kg/admissions"
+        >
           Подать заявку на сайте колледжа
         </a>
       </section>
 
       <section className="section quote">
-        <p>
-          «Знание без применения остаётся незавершённым. Миссия E|C — вести
-          студентов от понимания к реализации, от теории к производству и от
-          образования к осязаемым результатам».
-        </p>
-        <p className="quote-author">
-          Нурлан Шайдуллаев, генеральный директор Инженерного колледжа E|C
-        </p>
+        <img
+          src="/teachers/shaidullaev.jpg"
+          alt="Нурлан Шайдуллаев"
+          width="240"
+          height="240"
+          loading="lazy"
+        />
+        <div>
+          <p>
+            «Знание без применения остаётся незавершённым. Миссия E|C — вести
+            студентов от понимания к реализации, от теории к производству и от
+            образования к осязаемым результатам».
+          </p>
+          <p className="quote-author">
+            Нурлан Шайдуллаев, генеральный директор Инженерного колледжа E|C
+          </p>
+        </div>
       </section>
 
       <section className="section try">
@@ -80,7 +92,7 @@ function Home() {
         <Terminal />
       </section>
     </>
-  )
+  );
 }
 
-export default Home
+export default Home;
