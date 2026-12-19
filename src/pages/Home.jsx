@@ -60,13 +60,13 @@ function Home() {
 
       <section className="section quote">
         <img
-          src="/teachers/shaidullaev.jpg"
+          src="/director.jpg"
           alt="Нурлан Шайдуллаев"
-          width="240"
-          height="240"
+          width="600"
+          height="694"
           loading="lazy"
         />
-        <div>
+        <div className="quote-text">
           <p>
             «Знание без применения остаётся незавершённым. Миссия E|C — вести
             студентов от понимания к реализации, от теории к производству и от
