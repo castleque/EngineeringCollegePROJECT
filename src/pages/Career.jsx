@@ -43,6 +43,30 @@ function Career() {
           ))}
         </div>
       </section>
+
+      {/* Источник: college.edu.kg/student-life */}
+      <section className="section">
+        <h2>Истории студентов</h2>
+        <div className="quote story">
+          <img
+            src="/student-aizhan.jpg"
+            alt="Айжан Турдубаева"
+            width="600"
+            height="900"
+            loading="lazy"
+          />
+          <div className="quote-text">
+            <p>
+              «E|C дал мне больше, чем диплом: уверенность, сильную команду и
+              первый реальный проект. Я уже работаю дизайнером, а путь только
+              начинается».
+            </p>
+            <p className="quote-author">
+              Айжан Турдубаева, направление «Дизайн», выпуск 2025
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

@@ -897,6 +897,14 @@ a.button-blue {
   object-position: center top;
 }
 
+.story {
+  margin-top: 20px;
+}
+
+.story img {
+  object-position: center 30%;
+}
+
 .quote-text {
   align-self: center;
   padding: clamp(24px, 5vw, 48px);
