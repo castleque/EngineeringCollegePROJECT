@@ -1,6 +1,8 @@
 import { Link } from 'react-router'
 import Card from '../components/Card.jsx'
+import ProgramCard from '../components/ProgramCard.jsx'
 import { facts, mission, history } from '../data/direction.js'
+import { programs } from '../data/programs.js'
 
 function About() {
   return (
@@ -54,6 +56,21 @@ function About() {
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>Наши направления</h2>
+        <div className="programs">
+          {programs.map((program) => (
+            <ProgramCard
+              key={program.id}
+              id={program.id}
+              title={program.title}
+              image={program.image}
+              short={program.short}
+            />
           ))}
         </div>
       </section>
