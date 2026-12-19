@@ -4,6 +4,7 @@ import { news } from '../data/news.js'
 function News() {
   return (
     <>
+      <title>Новости | Инженерный колледж E|C</title>
       <h1>Новости и события</h1>
       <div className="cards">
         {news.map((item) => (

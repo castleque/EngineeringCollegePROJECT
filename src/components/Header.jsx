@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { Menu, X } from 'lucide-react'
 import Logo from './Logo.jsx'
@@ -7,6 +7,16 @@ import { links } from '../data/links.js'
 function Header({ title }) {
   // На телефоне меню открывается кнопкой-бургером
   const [open, setOpen] = useState(false)
+
+  // Открытое меню закрывается клавишей Escape
+  useEffect(() => {
+    if (!open) return
+    function handleKey(event) {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => document.removeEventListener('keydown', handleKey)
+  }, [open])
 
   return (
     <header className="header">

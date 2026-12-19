@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { questions, results } from '../data/quiz.js'
 
 function Quiz() {
@@ -27,9 +28,14 @@ function Quiz() {
         <p className="quiz-step">Результат: {score} из {questions.length * 2}</p>
         <h2>{result.title}</h2>
         <p>{result.text}</p>
-        <button type="button" className="button-blue" onClick={restart}>
-          Пройти ещё раз
-        </button>
+        <div className="quiz-next">
+          <Link to="/#admission" className="button-blue">
+            Как поступить
+          </Link>
+          <button type="button" className="button-light" onClick={restart}>
+            Пройти ещё раз
+          </button>
+        </div>
       </section>
     )
   }

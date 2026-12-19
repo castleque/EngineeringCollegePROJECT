@@ -5,6 +5,7 @@ import { facts, mission, history } from '../data/direction.js'
 function About() {
   return (
     <>
+      <title>О направлении | Инженерный колледж E|C</title>
       <h1>О направлении</h1>
       <p className="lead">
         Программная инженерия учит создавать сайты, приложения и сервисы: от

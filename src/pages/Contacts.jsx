@@ -5,6 +5,7 @@ import { faq } from '../data/faq.js'
 function Contacts() {
   return (
     <>
+      <title>Контакты | Инженерный колледж E|C</title>
       <h1>Контакты</h1>
 
       <div className="contacts">

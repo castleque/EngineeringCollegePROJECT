@@ -247,10 +247,32 @@ main {
 
 /* Подвал */
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
   padding: 24px var(--side);
   background: var(--dark);
   color: var(--on-dark);
   font-size: 15px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.footer a {
+  color: #ffffff;
+}
+
+.footer a:focus-visible {
+  outline-color: #ffffff;
 }
 
 /* Дорожная карта */
@@ -335,17 +357,6 @@ button:focus-visible {
   font-weight: 500;
 }
 
-.bars li:nth-child(1) {
-  width: 80%;
-}
-
-.bars li:nth-child(3) {
-  width: 90%;
-}
-
-.bars li:nth-child(4) {
-  width: 85%;
-}
 
 /* Технологии */
 .techs {
@@ -448,7 +459,7 @@ a {
 
 .partners {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 12px;
   margin: 20px 0 0;
   padding: 0;
@@ -503,14 +514,6 @@ a {
   background: var(--surface);
 }
 
-.project-image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 160px;
-  background: var(--dark);
-  color: #8fb8e0;
-}
 
 .project-body {
   padding: 20px 24px 24px;
@@ -641,6 +644,38 @@ a {
 
 .button-blue:hover {
   background: #154a80;
+}
+
+a.button-blue {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* Второстепенная кнопка рядом с главной */
+.button-light {
+  padding: 14px 28px;
+  border: 1px solid #c6d5e6;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button-light:hover {
+  background: var(--blue-soft);
+}
+
+.quiz-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.not-found .button-blue {
+  margin-top: 8px;
 }
 
 .form-success {
@@ -877,4 +912,30 @@ html {
 
 #admission {
   scroll-margin-top: 24px;
+}
+
+/* На телефоне три цифры главной стоят в один ряд, а не занимают целый экран */
+@media (max-width: 600px) {
+  .partners {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stats .card {
+    padding: 14px;
+  }
+
+  .stats .card h2 {
+    margin-bottom: 4px;
+    font-size: 24px;
+  }
+
+  .stats .card p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
 }

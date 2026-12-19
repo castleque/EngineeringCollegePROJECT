@@ -4,6 +4,7 @@ import { technologies } from '../data/technologies.js'
 function Technologies() {
   return (
     <>
+      <title>Технологии | Инженерный колледж E|C</title>
       <h1>Технологии</h1>
       <p>Языки и инструменты, которые изучают на направлении, и для чего нужен каждый.</p>
       <ul className="techs">

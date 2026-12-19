@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { news } from '../data/news.js'
 import NotFound from './NotFound.jsx'
@@ -8,23 +7,13 @@ function NewsDetail() {
   const { id } = useParams()
   const item = news.find((newsItem) => newsItem.id === Number(id))
 
-  // Меняем заголовок вкладки браузера под новость
-  useEffect(() => {
-    if (item) {
-      document.title = `${item.title} | Engineering College`
-    }
-    // Когда уходим со страницы, возвращаем обычный заголовок
-    return () => {
-      document.title = 'Программная инженерия | Инженерный колледж'
-    }
-  }, [item])
-
   if (!item) {
     return <NotFound />
   }
 
   return (
     <article className="article">
+      <title>{`${item.title} | Инженерный колледж E|C`}</title>
       <Link to="/news" className="more">
         ← Все новости
       </Link>

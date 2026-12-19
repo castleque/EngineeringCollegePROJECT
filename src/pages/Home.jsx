@@ -7,6 +7,7 @@ import { stats, reasons, admissionSteps } from '../data/direction.js'
 function Home() {
   return (
     <>
+      <title>Программная инженерия | Инженерный колледж E|C</title>
       <section className="hero">
         <Logo className="hero-logo" />
         <div className="hero-content">
@@ -33,7 +34,7 @@ function Home() {
           ))}
         </div>
         <Link to="/about" className="more button-blue">
-          Подробнее о направлении →
+          Подробнее о направлении
         </Link>
       </section>
 
@@ -44,6 +45,9 @@ function Home() {
             <Card key={step.id} title={step.title} subtitle={step.text} />
           ))}
         </div>
+        <a className="more button-blue" href="https://college.edu.kg/admissions">
+          Подать заявку на сайте колледжа
+        </a>
       </section>
 
       <section className="section quote">

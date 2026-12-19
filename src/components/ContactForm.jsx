@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const emptyForm = { name: '', email: '', phone: '', message: '' }
 
@@ -34,6 +34,13 @@ function ContactForm() {
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
+  const formRef = useRef(null)
+  const successRef = useRef(null)
+
+  // После отправки переводим фокус на сообщение «Спасибо»
+  useEffect(() => {
+    if (sent) successRef.current.focus()
+  }, [sent])
 
   function handleChange(event) {
     setForm({ ...form, [event.target.name]: event.target.value })
@@ -44,7 +51,11 @@ function ContactForm() {
     const newErrors = validate(form)
     setErrors(newErrors)
 
-    if (Object.keys(newErrors).length === 0) {
+    const firstError = Object.keys(newErrors)[0]
+    if (firstError) {
+      // Фокус на первое поле с ошибкой, чтобы сразу его исправить
+      formRef.current.elements[firstError].focus()
+    } else {
       // TODO: заменить на реальные данные — отправка вопроса на сервер колледжа
       setSent(true)
       setForm(emptyForm)
@@ -54,7 +65,7 @@ function ContactForm() {
   if (sent) {
     return (
       <div className="form-success" role="status">
-        <h3>Спасибо, вопрос отправлен!</h3>
+        <h3 tabIndex="-1" ref={successRef}>Спасибо, вопрос отправлен!</h3>
         <p>Мы ответим на указанный email.</p>
         <button type="button" className="button-blue" onClick={() => setSent(false)}>
           Задать ещё вопрос
@@ -64,33 +75,33 @@ function ContactForm() {
   }
 
   return (
-    <form className="form" onSubmit={handleSubmit} noValidate>
+    <form className="form" ref={formRef} onSubmit={handleSubmit} noValidate>
       <label>
         Имя
-        <input name="name" value={form.name} onChange={handleChange} aria-invalid={Boolean(errors.name)} />
-        {errors.name && <span className="error">{errors.name}</span>}
+        <input name="name" value={form.name} onChange={handleChange} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />
+        {errors.name && <span className="error" id="name-error">{errors.name}</span>}
       </label>
 
       <label>
         Email
-        <input name="email" type="email" value={form.email} onChange={handleChange} aria-invalid={Boolean(errors.email)} />
-        {errors.email && <span className="error">{errors.email}</span>}
+        <input name="email" type="email" value={form.email} onChange={handleChange} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} />
+        {errors.email && <span className="error" id="email-error">{errors.email}</span>}
       </label>
 
       <label>
         Телефон
-        <input name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+996 555 12 34 56" aria-invalid={Boolean(errors.phone)} />
-        {errors.phone && <span className="error">{errors.phone}</span>}
+        <input name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+996 555 12 34 56" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'phone-error' : undefined} />
+        {errors.phone && <span className="error" id="phone-error">{errors.phone}</span>}
       </label>
 
       <label>
         Вопрос
-        <textarea name="message" rows="5" value={form.message} onChange={handleChange} aria-invalid={Boolean(errors.message)} />
-        {errors.message && <span className="error">{errors.message}</span>}
+        <textarea name="message" rows="5" value={form.message} onChange={handleChange} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} />
+        {errors.message && <span className="error" id="message-error">{errors.message}</span>}
       </label>
 
       <button type="submit" className="button-blue">
-        Отправить
+        Отправить вопрос
       </button>
     </form>
   )

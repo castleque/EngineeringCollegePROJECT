@@ -4,6 +4,7 @@ import { teachers } from '../data/teachers.js'
 function Teachers() {
   return (
     <>
+      <title>Преподаватели | Инженерный колледж E|C</title>
       <h1>Преподаватели</h1>
       <p className="lead">Кто ведёт занятия у первого курса программной инженерии.</p>
       <div className="cards">

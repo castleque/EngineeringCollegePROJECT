@@ -3,7 +3,7 @@ function TeacherCard({ name, initials, photo, subjects, about }) {
     <article className="card teacher">
       {/* Если фото нет, показываем инициалы */}
       {photo ? (
-        <img className="avatar" src={photo} alt={name} />
+        <img className="avatar" src={photo} alt={name} width="96" height="96" loading="lazy" />
       ) : (
         <div className="avatar" aria-hidden="true">
           {initials}

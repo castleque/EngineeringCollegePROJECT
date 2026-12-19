@@ -4,6 +4,7 @@ import { benefits, partners, internshipSteps } from '../data/careers.js'
 function Career() {
   return (
     <>
+      <title>Карьера | Инженерный колледж E|C</title>
       <h1>Карьера</h1>
       <p className="lead">
         87% выпускников находят работу в течение шести месяцев после выпуска.
@@ -24,7 +25,7 @@ function Career() {
         <ul className="partners">
           {partners.map((partner) => (
             <li key={partner.id}>
-              <img src={partner.logo} alt={partner.name} />
+              <img src={partner.logo} alt={partner.name} width="360" height="169" loading="lazy" />
             </li>
           ))}
         </ul>
