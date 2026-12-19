@@ -926,8 +926,197 @@ a.button-blue {
   font-size: 16px;
 }
 
-.steps {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+/* Большой блок «Четыре шага к поступлению» с анимированной схемой */
+.admission {
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: var(--radius);
+  background: var(--dark);
+  color: var(--on-dark);
+}
+
+.admission h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(30px, 4.5vw, 44px);
+}
+
+.admission-lead {
+  max-width: 56ch;
+  margin: 0 0 40px;
+  font-size: 18px;
+}
+
+.flow {
+  position: relative;
+}
+
+/* Линия маршрута за кружками */
+.flow-track {
+  position: absolute;
+  top: 28px;
+  right: 10%;
+  left: 10%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--dark-soft);
+}
+
+.flow-progress {
+  width: calc(var(--done) * 100%);
+  height: 100%;
+  border-radius: 4px;
+  background: #5b9ee0;
+  transition: width 0.9s ease;
+}
+
+.flow-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-step {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  opacity: 0.45;
+  transition: opacity 0.4s ease;
+}
+
+.flow-step.is-on {
+  opacity: 1;
+}
+
+.flow-dot {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 8px;
+  border: 2px solid #5b9ee0;
+  border-radius: 50%;
+  background: var(--dark);
+  color: #fff;
+  transition: background 0.4s ease, transform 0.4s ease;
+}
+
+.flow-step.is-on .flow-dot {
+  background: var(--blue);
+  transform: scale(1.08);
+}
+
+.flow-finish .flow-dot {
+  border-color: #fff;
+}
+
+.flow-finish.is-on .flow-dot {
+  background: #fff;
+  color: var(--dark);
+}
+
+.flow-step strong {
+  color: #fff;
+  font-size: 17px;
+}
+
+.flow-step span:last-child {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.admission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  margin-top: 44px;
+}
+
+.admission-link {
+  color: #fff;
+  font-weight: 700;
+}
+
+.admission-link:focus-visible {
+  outline-color: #fff;
+}
+
+/* Шаги подробно */
+.step-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-details h3 {
+  margin: 12px 0 8px;
+}
+
+.step-details p {
+  margin: 0 0 12px;
+}
+
+.step-details ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  /* На телефоне маршрут идёт сверху вниз */
+  .flow-track {
+    top: 28px;
+    bottom: 28px;
+    left: 28px;
+    width: 4px;
+    height: auto;
+  }
+
+  .flow-progress {
+    width: 100%;
+    height: calc(var(--done) * 100%);
+    transition: height 0.9s ease;
+  }
+
+  .flow-steps {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .flow-step {
+    grid-template-columns: 60px 1fr;
+    justify-items: start;
+    column-gap: 16px;
+    row-gap: 2px;
+    text-align: left;
+  }
+
+  .flow-dot {
+    grid-row: span 2;
+    margin: 0;
+  }
 }
 
 /* Кнопка «Поступить» плавно прокручивает к шагам поступления */

@@ -1,10 +1,11 @@
-import { Link } from "react-router";
-import Logo from "../components/Logo.jsx";
-import Card from "../components/Card.jsx";
-import Terminal from "../components/Terminal.jsx";
-import ProgramCard from "../components/ProgramCard.jsx";
-import { stats, admissionSteps } from "../data/direction.js";
-import { programs } from "../data/programs.js";
+import { Link } from 'react-router'
+import Logo from '../components/Logo.jsx'
+import Card from '../components/Card.jsx'
+import Terminal from '../components/Terminal.jsx'
+import ProgramCard from '../components/ProgramCard.jsx'
+import AdmissionFlow from '../components/AdmissionFlow.jsx'
+import { stats, admissionSteps } from '../data/direction.js'
+import { programs } from '../data/programs.js'
 
 function Home() {
   return (
@@ -16,9 +17,9 @@ function Home() {
           <p className="hero-label">Программная инженерия</p>
           <h1>От первой строки кода до первой работы</h1>
           <p>Три года, шесть семестров, 70% практики в Инженерном колледже.</p>
-          <a className="button" href="#admission">
+          <Link className="button" to="/contacts">
             Поступить
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -43,19 +44,39 @@ function Home() {
         </div>
       </section>
 
-      <section className="section" id="admission">
+      <section className="section admission" id="admission">
         <h2>Четыре шага к поступлению</h2>
-        <div className="cards steps">
-          {admissionSteps.map((step) => (
-            <Card key={step.id} title={step.title} subtitle={step.text} />
-          ))}
+        <p className="admission-lead">
+          Решение за 7 дней. Приём заявок до 15 июля, 120 мест в наборе 2026
+          года, учёба начинается 1 сентября.
+        </p>
+        <AdmissionFlow steps={admissionSteps} />
+        <div className="admission-actions">
+          <a className="button" href="https://college.edu.kg/admissions">
+            Подать заявку на сайте колледжа
+          </a>
+          <Link to="/contacts" className="admission-link">
+            Задать вопрос приёмной комиссии
+          </Link>
         </div>
-        <a
-          className="more button-blue"
-          href="https://college.edu.kg/admissions"
-        >
-          Подать заявку на сайте колледжа
-        </a>
+      </section>
+
+      <section className="section">
+        <h2>Шаги подробно</h2>
+        <ol className="step-details">
+          {admissionSteps.map((step) => (
+            <li key={step.id} className="card">
+              <span className="step-number">{step.id}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+              <ul>
+                {step.details.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="section quote">
@@ -92,7 +113,7 @@ function Home() {
         <Terminal />
       </section>
     </>
-  );
+  )
 }
 
-export default Home;
+export default Home
