@@ -11,6 +11,7 @@ import Career from './pages/Career.jsx'
 import Projects from './pages/Projects.jsx'
 import News from './pages/News.jsx'
 import NewsDetail from './pages/NewsDetail.jsx'
+import ProgramPage from './pages/ProgramPage.jsx'
 import Contacts from './pages/Contacts.jsx'
 import QuizPage from './pages/QuizPage.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -31,6 +32,7 @@ function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/news" element={<News />} />
           <Route path="/news/:id" element={<NewsDetail />} />
+          <Route path="/programs/:id" element={<ProgramPage />} />
           <Route path="/contacts" element={<Contacts />} />
           <Route path="/quiz" element={<QuizPage />} />
           <Route path="*" element={<NotFound />} />

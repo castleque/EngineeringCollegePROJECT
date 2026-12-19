@@ -2,7 +2,9 @@ import { Link } from 'react-router'
 import Logo from '../components/Logo.jsx'
 import Card from '../components/Card.jsx'
 import Terminal from '../components/Terminal.jsx'
-import { stats, reasons, admissionSteps } from '../data/direction.js'
+import ProgramCard from '../components/ProgramCard.jsx'
+import { stats, admissionSteps } from '../data/direction.js'
+import { programs } from '../data/programs.js'
 
 function Home() {
   return (
@@ -27,15 +29,18 @@ function Home() {
       </section>
 
       <section className="section">
-        <h2>Почему стоит учиться здесь</h2>
-        <div className="cards">
-          {reasons.map((reason) => (
-            <Card key={reason.id} title={reason.title} subtitle={reason.text} />
+        <h2>Наши направления</h2>
+        <div className="programs">
+          {programs.map((program) => (
+            <ProgramCard
+              key={program.id}
+              id={program.id}
+              title={program.title}
+              image={program.image}
+              short={program.short}
+            />
           ))}
         </div>
-        <Link to="/about" className="more button-blue">
-          Подробнее о направлении
-        </Link>
       </section>
 
       <section className="section" id="admission">
