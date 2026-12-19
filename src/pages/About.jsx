@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import Card from '../components/Card.jsx'
-import ProgramCard from '../components/ProgramCard.jsx'
+import ProgramRow from '../components/ProgramRow.jsx'
 import { facts, mission, history } from '../data/direction.js'
 import { programs } from '../data/programs.js'
 
@@ -13,6 +13,21 @@ function About() {
         Программная инженерия учит создавать сайты, приложения и сервисы: от
         алгоритмов и первого кода до командной работы над реальным продуктом.
       </p>
+
+      <section className="section program-rows" aria-label="Направления колледжа">
+        {programs.map((program, index) => (
+          <ProgramRow
+            key={program.id}
+            id={program.id}
+            number={index + 1}
+            en={program.en}
+            title={program.title}
+            image={program.image}
+            summary={program.summary}
+            tags={program.tags}
+          />
+        ))}
+      </section>
 
       <section className="section">
         <h2>Срок и формат</h2>
@@ -56,21 +71,6 @@ function About() {
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <h2>Наши направления</h2>
-        <div className="programs">
-          {programs.map((program) => (
-            <ProgramCard
-              key={program.id}
-              id={program.id}
-              title={program.title}
-              image={program.image}
-              short={program.short}
-            />
           ))}
         </div>
       </section>

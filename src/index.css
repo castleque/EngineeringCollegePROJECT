@@ -1079,3 +1079,125 @@ html {
     grid-row: 1;
   }
 }
+
+/* Направления на странице «О направлении»: большие блоки друг под другом,
+   картинка по очереди слева и справа, как на college.edu.kg/academics */
+.program-rows {
+  display: grid;
+  gap: 24px;
+}
+
+.program-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius);
+}
+
+.program-row:nth-child(even) {
+  background: var(--surface);
+}
+
+.program-row:nth-child(even) img {
+  order: 2;
+}
+
+.program-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.program-label {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.program-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  color: var(--ink);
+}
+
+.program-row h2 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.program-summary {
+  margin: 0 0 20px;
+  font-size: 17px;
+}
+
+.program-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.program-tags li {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--blue-soft);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.program-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+.program-actions .button-blue,
+.program-plan-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.program-plan-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.program-plan-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .program-row {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .program-label {
+    letter-spacing: 0.1em;
+  }
+
+  .program-row:nth-child(even) img {
+    order: 0;
+  }
+}

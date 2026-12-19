@@ -5,6 +5,9 @@ import { semesters as softwareSemesters } from './semesters.js'
 export const programs = [
   {
     id: 'software-engineering',
+    en: 'Software Engineering',
+    summary: 'Проектирование, разработка, тестирование и поддержка масштабируемых систем. Git, код-ревью, командная работа и управление проектами.',
+    tags: ['Front-end', 'Back-end', 'Full-stack', 'DevOps', 'QA'],
     title: 'Программная инженерия',
     image: '/programs/software-engineering.jpg',
     short: 'Проектирование, разработка, тестирование и поддержка программных систем. Git, код-ревью и командная работа.',
@@ -19,6 +22,9 @@ export const programs = [
   },
   {
     id: 'cyber-security',
+    en: 'Cyber Security',
+    summary: 'Этичный хакинг, сетевая безопасность, криптография и управление рисками — на реальных кейсах и в лабораторных условиях.',
+    tags: ['Pentester', 'SOC-аналитик', 'Network Security', 'Консультант по ИБ'],
     title: 'Кибербезопасность',
     image: '/programs/cyber-security.jpg',
     short: 'Этичный хакинг, сетевая безопасность, криптография и управление рисками на реальных кейсах.',
@@ -38,6 +44,9 @@ export const programs = [
   },
   {
     id: 'management',
+    en: 'Management in IT',
+    summary: 'Управление командами, проектами и бизнес-процессами. Лидерство, коммуникация и анализ результатов.',
+    tags: ['Менеджер проектов', 'Operations', 'Team Lead', 'Business Dev', 'Предприниматель'],
     title: 'Менеджмент',
     image: '/programs/management.jpg',
     short: 'Управление командами, проектами и бизнес-процессами. Лидерство, коммуникация и анализ результатов.',
@@ -57,6 +66,9 @@ export const programs = [
   },
   {
     id: 'design',
+    en: 'Industrial Design',
+    summary: 'Графический и цифровой дизайн, брендинг и UX/UI. Решения, ориентированные на человека.',
+    tags: ['UI/UX', 'Продуктовый дизайн', 'Бренд-дизайн', 'Моушн'],
     title: 'Дизайн',
     image: '/programs/design.jpg',
     short: 'Графический и цифровой дизайн, брендинг и UX/UI. Решения, ориентированные на человека.',
@@ -76,6 +88,9 @@ export const programs = [
   },
   {
     id: 'marketing',
+    en: 'Marketing',
+    summary: 'Цифровой маркетинг, социальные сети, построение бренда и поведение потребителей.',
+    tags: ['SMM', 'Performance', 'Бренд-менеджер', 'Контент', 'Аналитика'],
     title: 'Маркетинг',
     image: '/programs/marketing.jpg',
     short: 'Цифровой маркетинг, социальные сети, построение бренда и поведение потребителей.',

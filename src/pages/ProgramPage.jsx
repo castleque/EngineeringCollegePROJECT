@@ -46,7 +46,7 @@ function ProgramPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="plan">
         <h2>Учебный план</h2>
         <div className="semesters program-semesters">
           {program.semesters.map((semester) => (
