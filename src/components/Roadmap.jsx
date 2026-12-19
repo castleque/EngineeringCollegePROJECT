@@ -5,14 +5,18 @@ const courses = [1, 2]
 
 function Roadmap() {
   // Курс берём из localStorage, чтобы сайт запомнил выбор
-  const [course, setCourse] = useState(() => Number(localStorage.getItem('course')) || 1)
+  const [course, setCourse] = useState(
+    () => Number(localStorage.getItem('course')) || 1,
+  )
 
   // При каждой смене курса сохраняем его
   useEffect(() => {
     localStorage.setItem('course', course)
   }, [course])
 
-  const visibleSemesters = semesters.filter((semester) => semester.course === course)
+  const visibleSemesters = semesters.filter(
+    (semester) => semester.course === course,
+  )
 
   return (
     <section className="roadmap">
@@ -36,14 +40,22 @@ function Roadmap() {
 
       <div className="semesters">
         {visibleSemesters.map((semester) => (
-          <article key={semester.id}>
+          <article key={semester.id} className="semester">
+            <p className="semester-number">{semester.id} семестр</p>
             <h3>{semester.title}</h3>
-            <p>{semester.id} семестр</p>
-            <ul className="bars">
+            <p className="semester-goal">{semester.goal}</p>
+            <ul className="subjects">
               {semester.subjects.map((subject) => (
-                <li key={subject}>{subject}</li>
+                <li key={subject.name}>
+                  <strong>{subject.name}</strong>
+                  <span>{subject.text}</span>
+                </li>
               ))}
             </ul>
+            <p className="semester-result">
+              <strong>Итог семестра:</strong> {semester.result}
+            </p>
+            {semester.note && <p className="semester-note">{semester.note}</p>}
           </article>
         ))}
       </div>

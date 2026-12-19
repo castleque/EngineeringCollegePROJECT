@@ -1313,3 +1313,78 @@ html {
     order: 0;
   }
 }
+
+/* Учебный план: подробные семестры */
+.plan-facts {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-top: 24px;
+}
+
+.semester {
+  display: flex;
+  flex-direction: column;
+}
+
+.semesters .semester-number {
+  margin: 0 0 4px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.semesters .semester h3 {
+  font-size: 24px;
+}
+
+.semesters .semester-goal {
+  margin: 8px 0 20px;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.subjects {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.subjects li {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--blue-soft);
+}
+
+.subjects strong {
+  display: block;
+  color: #123f6d;
+}
+
+.subjects span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.semesters .semester-result {
+  margin: 0;
+  color: var(--ink);
+}
+
+.semesters .semester-note {
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #e3e9f1;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.plan-source {
+  margin-top: 24px;
+  color: var(--text);
+  font-size: 15px;
+}
+
