@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
-import { Check, MousePointer2, Phone } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
+import { Check, MousePointer2, Phone, PhoneOff } from 'lucide-react'
 
 // Сколько миллисекунд показывается каждый шаг туториала
-const STEP_TIMES = [8000, 6500, 6500, 6000]
+const STEP_TIMES = [9000, 7000, 6500, 6000]
 
 // Сцена 1: человек нажимает «Подать заявку» и заполняет форму
 function ApplyScene() {
@@ -14,11 +15,10 @@ function ApplyScene() {
         <span />
         <em>college.edu.kg/admissions</em>
       </div>
-      {/* Сначала страница с кнопкой: курсор нажимает её, и открывается форма */}
+      {/* Сначала подсказка: большой курсор уходит к настоящей кнопке под блоком */}
       <div className="tour-landing">
         <strong>Поступление 2026</strong>
-        <span>Приём заявок до 15 июля</span>
-        <span className="tour-apply">Подать заявку</span>
+        <span>Нажми «Подать заявку» под этим блоком</span>
       </div>
       <div className="tour-form">
         <p className="tour-field-label">Имя</p>
@@ -43,18 +43,35 @@ function ApplyScene() {
   )
 }
 
-// Сцена 2: звонит приёмная комиссия и приглашает на экзамены
+// Сцена 2: в телефоне звонит приёмная комиссия, потом приходит сообщение
+// с приглашением на экзамены
 function CallScene() {
   return (
-    <div className="tour-call">
-      <div className="tour-phone">
-        <span className="tour-ring">
-          <Phone size={28} />
-        </span>
-        <strong>Приёмная комиссия E|C</strong>
-        <span className="tour-call-state">Входящий звонок…</span>
+    <div className="tour-phone">
+      <span className="tour-notch" />
+      <p className="tour-status">
+        <span>9:41</span>
+        <span>5G</span>
+      </p>
+
+      <div className="tour-incoming">
+        <span className="tour-avatar">E|C</span>
+        <strong>Приёмная комиссия</strong>
+        <span className="tour-call-state">входящий звонок…</span>
+        <div className="tour-call-buttons">
+          <span className="tour-decline">
+            <PhoneOff size={20} />
+          </span>
+          <span className="tour-ring">
+            <Phone size={20} />
+          </span>
+        </div>
+      </div>
+
+      <div className="tour-chat">
+        <p className="tour-chat-title">Приёмная комиссия E|C</p>
         <p className="tour-bubble">
-          Здравствуйте! Приглашаем вас на вступительные экзамены.
+          Здравствуйте! Приглашаем вас на вступительные экзамены:
         </p>
         <ul className="tour-checks">
           <li>
@@ -109,6 +126,28 @@ function AdmissionTour({ steps }) {
     '(prefers-reduced-motion: reduce)',
   ).matches
   const [active, setActive] = useState(0)
+  // Куда лететь большому курсору: от экрана туториала к кнопке под блоком
+  const wrapRef = useRef(null)
+  const screenRef = useRef(null)
+  const applyRef = useRef(null)
+  const [path, setPath] = useState(null)
+
+  useLayoutEffect(() => {
+    function measure() {
+      const wrap = wrapRef.current.getBoundingClientRect()
+      const screen = screenRef.current.getBoundingClientRect()
+      const button = applyRef.current.getBoundingClientRect()
+      setPath({
+        '--fx': `${screen.left + screen.width / 2 - wrap.left}px`,
+        '--fy': `${screen.top + screen.height / 2 - wrap.top}px`,
+        '--tx': `${button.left + button.width / 2 - wrap.left}px`,
+        '--ty': `${button.top + button.height / 2 - wrap.top}px`,
+      })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
 
   // Шаги сменяются сами по кругу, как гифка
   useEffect(() => {
@@ -129,37 +168,67 @@ function AdmissionTour({ steps }) {
   ]
 
   return (
-    <div className="tour">
-      <div className="tour-screen" aria-hidden="true">
-        {/* key заставляет сцену начаться заново при каждом показе */}
-        <div key={active} className="tour-scene">
-          {scenes[active]}
+    <div className="tour-wrap" ref={wrapRef}>
+      <div className="tour">
+        <div className="tour-screen" aria-hidden="true" ref={screenRef}>
+          {/* key заставляет сцену начаться заново при каждом показе */}
+          <div key={active} className="tour-scene">
+            {scenes[active]}
+          </div>
+          <div className="tour-dots">
+            {steps.map((step, index) => (
+              <span key={step.id} className={index === active ? 'is-on' : ''} />
+            ))}
+          </div>
         </div>
-        <div className="tour-dots">
+
+        <ol className="tour-steps">
           {steps.map((step, index) => (
-            <span key={step.id} className={index === active ? 'is-on' : ''} />
+            <li key={step.id}>
+              <button
+                type="button"
+                className={index === active ? 'tour-step is-on' : 'tour-step'}
+                aria-current={index === active ? 'step' : undefined}
+                onClick={() => setActive(index)}
+              >
+                <span className="step-number">{step.id}</span>
+                <span>
+                  <strong>{step.title}</strong>
+                  <span className="tour-step-text">{step.text}</span>
+                </span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
 
-      <ol className="tour-steps">
-        {steps.map((step, index) => (
-          <li key={step.id}>
-            <button
-              type="button"
-              className={index === active ? 'tour-step is-on' : 'tour-step'}
-              aria-current={index === active ? 'step' : undefined}
-              onClick={() => setActive(index)}
-            >
-              <span className="step-number">{step.id}</span>
-              <span>
-                <strong>{step.title}</strong>
-                <span className="tour-step-text">{step.text}</span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
+      <div className="admission-actions">
+        <a
+          ref={applyRef}
+          className={
+            active === 0 && !reduceMotion
+              ? 'button-blue tour-apply-real'
+              : 'button-blue'
+          }
+          href="https://college.edu.kg/admissions"
+        >
+          Подать заявку
+        </a>
+        <Link to="/contacts" className="admission-link">
+          Задать вопрос приёмной комиссии
+        </Link>
+      </div>
+
+      {/* В первом шаге курсор показывает на настоящую кнопку «Подать заявку» */}
+      {active === 0 && !reduceMotion && path && (
+        <MousePointer2
+          key={`pointer-${active}`}
+          className="tour-pointer"
+          size={36}
+          style={path}
+          aria-hidden="true"
+        />
+      )}
     </div>
   )
 }

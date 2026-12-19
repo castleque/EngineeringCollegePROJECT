@@ -51,14 +51,6 @@ function Home() {
           года, учёба начинается 1 сентября.
         </p>
         <AdmissionTour steps={admissionSteps} />
-        <div className="admission-actions">
-          <a className="button-blue" href="https://college.edu.kg/admissions">
-            Подать заявку на сайте колледжа
-          </a>
-          <Link to="/contacts" className="admission-link">
-            Задать вопрос приёмной комиссии
-          </Link>
-        </div>
       </section>
 
       <section className="section quote">

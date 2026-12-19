@@ -1014,7 +1014,7 @@ a.button-blue {
   gap: 8px;
   background: #fff;
   text-align: center;
-  animation: tour-hide 0.3s ease 1.4s forwards;
+  animation: tour-hide 0.3s ease 2.3s forwards;
 }
 
 .tour-landing strong {
@@ -1025,14 +1025,25 @@ a.button-blue {
   color: var(--text);
 }
 
-.tour-landing .tour-apply {
-  margin-top: 12px;
-  padding: 10px 22px;
-  border-radius: 10px;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 700;
-  animation: tour-press 0.3s ease 1s;
+.tour-wrap {
+  position: relative;
+}
+
+.tour-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  margin: -4px 0 0 -6px;
+  color: var(--ink);
+  fill: #fff;
+  pointer-events: none;
+  opacity: 0;
+  animation: tour-pointer 2.2s ease-in-out 0.3s forwards;
+}
+
+.tour-apply-real {
+  animation: tour-real-press 0.9s ease 1.4s;
 }
 
 .tour-cursor {
@@ -1068,15 +1079,15 @@ a.button-blue {
 }
 
 .tour-type-1 {
-  animation-delay: 2s;
+  animation-delay: 3.4s;
 }
 
 .tour-type-2 {
-  animation-delay: 3.2s;
+  animation-delay: 4.6s;
 }
 
 .tour-type-3 {
-  animation-delay: 4.4s;
+  animation-delay: 5.8s;
 }
 
 .tour-send {
@@ -1087,7 +1098,7 @@ a.button-blue {
   color: #fff;
   font-weight: 700;
   text-align: center;
-  animation: tour-press 0.3s ease 6s;
+  animation: tour-press 0.3s ease 7s;
 }
 
 .tour-toast {
@@ -1099,7 +1110,7 @@ a.button-blue {
   color: #16794a;
   font-weight: 700;
   opacity: 0;
-  animation: tour-show 0.4s ease 6.3s forwards;
+  animation: tour-show 0.4s ease 7.3s forwards;
 }
 
 .tour-cursor {
@@ -1108,54 +1119,123 @@ a.button-blue {
   left: 85%;
   color: var(--ink);
   fill: #fff;
-  animation: tour-cursor 6.2s ease-in-out forwards;
+  animation: tour-cursor 4.6s ease-in-out 2.4s both;
 }
 
-/* Звонок */
-.tour-call {
-  display: grid;
-  place-items: center;
-}
-
+/* Телефон: звонок и сообщение с приглашением на экзамены */
 .tour-phone {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  width: 260px;
-  padding: 28px 20px;
-  border: 2px solid var(--dark-soft);
-  border-radius: 32px;
+  position: relative;
+  width: 240px;
+  height: 400px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: 34px 16px 16px;
+  border: 8px solid #1d2a3f;
+  border-radius: 36px;
   background: #fff;
   color: var(--ink);
-  text-align: center;
 }
 
-.tour-ring {
+.tour-notch {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 70px;
+  height: 18px;
+  border-radius: 10px;
+  background: #1d2a3f;
+  transform: translateX(-50%);
+}
+
+.tour-status {
+  position: absolute;
+  top: 6px;
+  right: 16px;
+  left: 16px;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tour-incoming {
+  position: absolute;
+  inset: 34px 0 0;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  background: linear-gradient(#16263f, #0b1526);
+  color: #fff;
+  text-align: center;
+  animation: tour-hide 0.3s ease 2.4s forwards;
+}
+
+.tour-avatar {
   display: grid;
   place-items: center;
   width: 64px;
   height: 64px;
   margin-bottom: 6px;
   border-radius: 50%;
-  background: #16a34a;
-  color: #fff;
-  animation: tour-ring 0.9s ease-in-out 3;
+  background: var(--blue);
+  font-weight: 700;
 }
 
 .tour-call-state {
-  color: var(--text);
+  color: var(--on-dark);
   font-size: 13px;
 }
 
+.tour-call-buttons {
+  display: flex;
+  gap: 48px;
+  margin-top: 60px;
+}
+
+.tour-decline,
+.tour-ring {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.tour-decline {
+  background: #dc2626;
+}
+
+.tour-ring {
+  background: #16a34a;
+  animation: tour-ring 0.7s ease-in-out 3;
+}
+
+.tour-chat {
+  display: grid;
+  gap: 10px;
+}
+
+.tour-chat-title {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e3e9f1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .tour-bubble {
-  margin: 10px 0 4px;
+  margin: 0;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: 12px 12px 12px 4px;
   background: var(--blue-soft);
   font-size: 13px;
   line-height: 1.4;
   opacity: 0;
-  animation: tour-show 0.4s ease 2.4s forwards;
+  animation: tour-show 0.4s ease 2.8s forwards;
 }
 
 .tour-checks {
@@ -1185,9 +1265,9 @@ a.button-blue {
   color: #fff;
 }
 
-.tour-call .tour-checks li:nth-child(1) { animation-delay: 3.4s; }
-.tour-call .tour-checks li:nth-child(2) { animation-delay: 4s; }
-.tour-call .tour-checks li:nth-child(3) { animation-delay: 4.6s; }
+.tour-chat .tour-checks li:nth-child(1) { animation-delay: 3.6s; }
+.tour-chat .tour-checks li:nth-child(2) { animation-delay: 4.2s; }
+.tour-chat .tour-checks li:nth-child(3) { animation-delay: 4.8s; }
 
 /* Документы */
 .tour-docs,
@@ -1352,12 +1432,28 @@ a.button-blue {
 
 /* Курсор: сначала к полям, потом к кнопке «Отправить» */
 @keyframes tour-cursor {
-  0% { top: 90%; left: 90%; }
-  12%, 20% { top: 62%; left: 55%; }
-  32% { top: 28%; left: 60%; }
-  52% { top: 46%; left: 62%; }
-  72% { top: 64%; left: 64%; }
-  92%, 100% { top: 80%; left: 50%; }
+  0% { top: 90%; left: 90%; opacity: 0; }
+  8% { opacity: 1; }
+  25% { top: 28%; left: 60%; }
+  50% { top: 46%; left: 62%; }
+  75% { top: 64%; left: 64%; }
+  100% { top: 80%; left: 50%; opacity: 1; }
+}
+
+/* Большой курсор: из туториала к настоящей кнопке «Подать заявку» */
+@keyframes tour-pointer {
+  0% { opacity: 0; transform: translate(var(--fx), var(--fy)); }
+  8% { opacity: 1; transform: translate(var(--fx), var(--fy)); }
+  70% { transform: translate(var(--tx), var(--ty)); }
+  78% { transform: translate(var(--tx), var(--ty)) scale(0.85); }
+  86% { opacity: 1; transform: translate(var(--tx), var(--ty)); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)); }
+}
+
+@keyframes tour-real-press {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(27, 90, 154, 0); }
+  30%, 60% { box-shadow: 0 0 0 8px rgba(27, 90, 154, 0.3); }
+  45% { transform: scale(0.96); }
 }
 
 @keyframes tour-hide {
@@ -1396,6 +1492,10 @@ a.button-blue {
 
   .tour-steps {
     padding: 12px;
+  }
+
+  .tour-pointer {
+    display: none;
   }
 }
 
