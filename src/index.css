@@ -940,7 +940,7 @@ a.button-blue {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 440px;
+  min-height: 560px;
   padding: 32px;
   background: var(--dark);
 }
@@ -1014,7 +1014,7 @@ a.button-blue {
   gap: 8px;
   background: #fff;
   text-align: center;
-  animation: tour-hide 0.3s ease 2.3s forwards;
+  animation: tour-hide 0.3s ease 1.6s forwards;
 }
 
 .tour-landing strong {
@@ -1029,21 +1029,14 @@ a.button-blue {
   position: relative;
 }
 
-.tour-pointer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 5;
-  margin: -4px 0 0 -6px;
-  color: var(--ink);
-  fill: #fff;
-  pointer-events: none;
-  opacity: 0;
-  animation: tour-pointer 2.2s ease-in-out 0.3s forwards;
-}
-
-.tour-apply-real {
-  animation: tour-real-press 0.9s ease 1.4s;
+.tour-landing .tour-apply {
+  margin-top: 12px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  animation: tour-press 0.3s ease 1.2s;
 }
 
 .tour-cursor {
@@ -1079,15 +1072,15 @@ a.button-blue {
 }
 
 .tour-type-1 {
-  animation-delay: 3.4s;
+  animation-delay: 2.4s;
 }
 
 .tour-type-2 {
-  animation-delay: 4.6s;
+  animation-delay: 3.6s;
 }
 
 .tour-type-3 {
-  animation-delay: 5.8s;
+  animation-delay: 4.8s;
 }
 
 .tour-send {
@@ -1098,7 +1091,7 @@ a.button-blue {
   color: #fff;
   font-weight: 700;
   text-align: center;
-  animation: tour-press 0.3s ease 7s;
+  animation: tour-press 0.3s ease 6.2s;
 }
 
 .tour-toast {
@@ -1110,7 +1103,7 @@ a.button-blue {
   color: #16794a;
   font-weight: 700;
   opacity: 0;
-  animation: tour-show 0.4s ease 7.3s forwards;
+  animation: tour-show 0.4s ease 6.5s forwards;
 }
 
 .tour-cursor {
@@ -1119,14 +1112,14 @@ a.button-blue {
   left: 85%;
   color: var(--ink);
   fill: #fff;
-  animation: tour-cursor 4.6s ease-in-out 2.4s both;
+  animation: tour-cursor 6s ease-in-out 0.2s both;
 }
 
 /* Телефон: звонок и сообщение с приглашением на экзамены */
 .tour-phone {
   position: relative;
-  width: 240px;
-  height: 400px;
+  width: 280px;
+  height: 500px;
   margin: 0 auto;
   overflow: hidden;
   padding: 34px 16px 16px;
@@ -1159,6 +1152,10 @@ a.button-blue {
   font-weight: 700;
 }
 
+.tour-incoming strong {
+  font-size: 20px;
+}
+
 .tour-incoming {
   position: absolute;
   inset: 34px 0 0;
@@ -1176,11 +1173,12 @@ a.button-blue {
 .tour-avatar {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 6px;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 8px;
   border-radius: 50%;
   background: var(--blue);
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -1216,14 +1214,18 @@ a.button-blue {
 
 .tour-chat {
   display: grid;
-  gap: 10px;
+  gap: 14px;
+}
+
+.tour-chat .tour-checks li {
+  font-size: 15px;
 }
 
 .tour-chat-title {
   margin: 0;
   padding-bottom: 8px;
   border-bottom: 1px solid #e3e9f1;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -1232,7 +1234,7 @@ a.button-blue {
   padding: 10px 12px;
   border-radius: 12px 12px 12px 4px;
   background: var(--blue-soft);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.4;
   opacity: 0;
   animation: tour-show 0.4s ease 2.8s forwards;
@@ -1367,12 +1369,12 @@ a.button-blue {
   display: block;
   margin-bottom: 4px;
   color: var(--ink);
-  font-size: 18px;
+  font-size: 21px;
 }
 
 .tour-step-text {
   display: block;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.5;
 }
 
@@ -1433,28 +1435,14 @@ a.button-blue {
 /* Курсор: сначала к полям, потом к кнопке «Отправить» */
 @keyframes tour-cursor {
   0% { top: 90%; left: 90%; opacity: 0; }
-  8% { opacity: 1; }
-  25% { top: 28%; left: 60%; }
-  50% { top: 46%; left: 62%; }
+  5% { opacity: 1; }
+  13%, 20% { top: 66%; left: 55%; }
+  35% { top: 28%; left: 60%; }
+  55% { top: 46%; left: 62%; }
   75% { top: 64%; left: 64%; }
   100% { top: 80%; left: 50%; opacity: 1; }
 }
 
-/* Большой курсор: из туториала к настоящей кнопке «Подать заявку» */
-@keyframes tour-pointer {
-  0% { opacity: 0; transform: translate(var(--fx), var(--fy)); }
-  8% { opacity: 1; transform: translate(var(--fx), var(--fy)); }
-  70% { transform: translate(var(--tx), var(--ty)); }
-  78% { transform: translate(var(--tx), var(--ty)) scale(0.85); }
-  86% { opacity: 1; transform: translate(var(--tx), var(--ty)); }
-  100% { opacity: 0; transform: translate(var(--tx), var(--ty)); }
-}
-
-@keyframes tour-real-press {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(27, 90, 154, 0); }
-  30%, 60% { box-shadow: 0 0 0 8px rgba(27, 90, 154, 0.3); }
-  45% { transform: scale(0.96); }
-}
 
 @keyframes tour-hide {
   to { opacity: 0; visibility: hidden; }
@@ -1494,9 +1482,6 @@ a.button-blue {
     padding: 12px;
   }
 
-  .tour-pointer {
-    display: none;
-  }
 }
 
 /* Кнопка «Поступить» плавно прокручивает к шагам поступления */

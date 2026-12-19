@@ -1,9 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Check, MousePointer2, Phone, PhoneOff } from 'lucide-react'
 
 // Сколько миллисекунд показывается каждый шаг туториала
-const STEP_TIMES = [9000, 7000, 6500, 6000]
+const STEP_TIMES = [8000, 7000, 6500, 6000]
 
 // Сцена 1: человек нажимает «Подать заявку» и заполняет форму
 function ApplyScene() {
@@ -15,10 +15,11 @@ function ApplyScene() {
         <span />
         <em>college.edu.kg/admissions</em>
       </div>
-      {/* Сначала подсказка: большой курсор уходит к настоящей кнопке под блоком */}
+      {/* Сначала страница с кнопкой: курсор нажимает её, и открывается форма */}
       <div className="tour-landing">
         <strong>Поступление 2026</strong>
-        <span>Нажми «Подать заявку» под этим блоком</span>
+        <span>Приём заявок до 15 июля</span>
+        <span className="tour-apply">Подать заявку</span>
       </div>
       <div className="tour-form">
         <p className="tour-field-label">Имя</p>
@@ -126,28 +127,6 @@ function AdmissionTour({ steps }) {
     '(prefers-reduced-motion: reduce)',
   ).matches
   const [active, setActive] = useState(0)
-  // Куда лететь большому курсору: от экрана туториала к кнопке под блоком
-  const wrapRef = useRef(null)
-  const screenRef = useRef(null)
-  const applyRef = useRef(null)
-  const [path, setPath] = useState(null)
-
-  useLayoutEffect(() => {
-    function measure() {
-      const wrap = wrapRef.current.getBoundingClientRect()
-      const screen = screenRef.current.getBoundingClientRect()
-      const button = applyRef.current.getBoundingClientRect()
-      setPath({
-        '--fx': `${screen.left + screen.width / 2 - wrap.left}px`,
-        '--fy': `${screen.top + screen.height / 2 - wrap.top}px`,
-        '--tx': `${button.left + button.width / 2 - wrap.left}px`,
-        '--ty': `${button.top + button.height / 2 - wrap.top}px`,
-      })
-    }
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [])
 
   // Шаги сменяются сами по кругу, как гифка
   useEffect(() => {
@@ -168,9 +147,9 @@ function AdmissionTour({ steps }) {
   ]
 
   return (
-    <div className="tour-wrap" ref={wrapRef}>
+    <div className="tour-wrap">
       <div className="tour">
-        <div className="tour-screen" aria-hidden="true" ref={screenRef}>
+        <div className="tour-screen" aria-hidden="true">
           {/* key заставляет сцену начаться заново при каждом показе */}
           <div key={active} className="tour-scene">
             {scenes[active]}
@@ -203,32 +182,13 @@ function AdmissionTour({ steps }) {
       </div>
 
       <div className="admission-actions">
-        <a
-          ref={applyRef}
-          className={
-            active === 0 && !reduceMotion
-              ? 'button-blue tour-apply-real'
-              : 'button-blue'
-          }
-          href="https://college.edu.kg/admissions"
-        >
+        <a className="button-blue" href="https://college.edu.kg/admissions">
           Подать заявку
         </a>
         <Link to="/contacts" className="admission-link">
           Задать вопрос приёмной комиссии
         </Link>
       </div>
-
-      {/* В первом шаге курсор показывает на настоящую кнопку «Подать заявку» */}
-      {active === 0 && !reduceMotion && path && (
-        <MousePointer2
-          key={`pointer-${active}`}
-          className="tour-pointer"
-          size={36}
-          style={path}
-          aria-hidden="true"
-        />
-      )}
     </div>
   )
 }
