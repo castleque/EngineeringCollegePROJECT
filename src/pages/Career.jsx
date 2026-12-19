@@ -31,19 +31,6 @@ function Career() {
         </ul>
       </section>
 
-      <section className="section">
-        <h2>Стажировки</h2>
-        <p>
-          Стажировки начинаются со второго курса: 1–3 месяца в офисе или гибридно
-          у компании-партнёра. В четвёртом семестре стажировка входит в учебный план.
-        </p>
-        <div className="cards">
-          {internshipSteps.map((step) => (
-            <Card key={step.id} title={step.title} subtitle={step.text} />
-          ))}
-        </div>
-      </section>
-
       {/* Источник: college.edu.kg/student-life */}
       <section className="section">
         <h2>Истории студентов</h2>
@@ -65,6 +52,19 @@ function Career() {
               Айжан Турдубаева, направление «Дизайн», выпуск 2025
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>Стажировки</h2>
+        <p>
+          Стажировки начинаются со второго курса: 1–3 месяца в офисе или гибридно
+          у компании-партнёра. В четвёртом семестре стажировка входит в учебный план.
+        </p>
+        <div className="cards">
+          {internshipSteps.map((step) => (
+            <Card key={step.id} title={step.title} subtitle={step.text} />
+          ))}
         </div>
       </section>
     </>
